@@ -57,6 +57,22 @@ When using the "multi-spot layout" (that can be used in principle also for singl
 - **`detectors_parallel_polarization`** 
 - **`detectors_perpendicular_polarization`**
 
+### TCSPC-specific fields (optional)
+
+Used in conjunction with the "basic layout":
+
+- **`nanotime`**: TCSPC photon arrival time (nanotime)
+- **`nanotime_params`** (group): TCSPC hardware and lifetime data parameters
+
+### Simulation-specific fields (optional)
+
+When data comes from simulation and it is known which particle emitted each timestamp this information can be saved in the following field.
+
+Used in conjunction with the "basic layout":
+
+- **`particles`**: particle label (number) for each timestamp.
+
+
 ### Sample fields
 
 The group **`/sample_parameters`** contains the following fields describing the sample:
