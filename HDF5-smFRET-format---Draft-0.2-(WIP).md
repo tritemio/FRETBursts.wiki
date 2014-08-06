@@ -38,7 +38,7 @@ The group **`/sample_parameters`** contains the following fields describing the 
 - **`acceptor_dye`** (string) name of the acceptor dye, or empty string if no acceptor dye is present.
 - **`buffer`** (string) free-form description of the sample buffer. For example 'TE50 + 1mM of TROLOX'.
 
-### Measurements setup fields
+### Measurement setup fields
 
 The group **`/setup_parameters`** contains the following fields describing the measurement setup:
 
