@@ -19,12 +19,14 @@ The following fields identify the donor/acceptor detectors.
 - **`detectors_donor`**: (array of ints) list of detectors for the donor channel. A standard smFRET measurement will have only one value. A smFRET with polarization (4 detectors) will have 2 values.
 - **`detectors_acceptor`**: (array of ints) list of detectors for the acceptor channel. A standard smFRET measurement will have only one value. A smFRET with polarization (4 detectors) will have 2 values.
 
-> **NOTE:** If only a single spectral channels is acquires the detector(s) can be put in either `detectors_donor` or `detectors_acceptor` but not in both.
+> **NOTE:** If only a single spectral channels is acquired the detector(s) can be put in either `detectors_donor` or `detectors_acceptor` but not in both.
 
-The following fields identify the polarization of the detectors. If no polarization is measured
+The following fields identify the polarization of the detectors.
 
 - **`detectors_parallel_polarization`** (array of ints) list of detectors for the parallel polarization.
 - **`detectors_perpendicular_polarization`** (array of ints) list of detectors for the perpendicular polarization.
+
+> **NOTE:** If no polarization information is acquired these fields should be empty.
 
 ### Sample fields
 
