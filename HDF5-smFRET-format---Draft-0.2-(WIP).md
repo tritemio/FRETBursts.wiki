@@ -5,20 +5,24 @@ This documents describes the "Draft 0.2" of the [HDF5-smFRET file format](http:/
 
 ##Data fields
 
-### Basic data fields
+### General fields:
+
+- **`timestamps_unit`**: (float) time in seconds of one unit increment in timestamps. Normally, timestamps are integers and the unit increment is determined by the acquisition electronics. However, timestamps can also be floats and express the time in seconds. In this case `timestamps_unit` will set to 1.
+- **`number_confocal_spots`**: (integer) Normally its 1 for single-spot measurements. In multi-spot measurements contains the number of excitation spots.
+
+
+### Timestamps and detector: basic layout
 
 - **`timestamps_t`**: (array int or float) contains **all** the recorded timestamps
 - **`detectors_t`**: (array of integers) contains the detector number for each timestamp in `timestamps_t`. Each physical detector (for example donor and acceptor channels) needs to have a 
 unique label (a positive integer including zero). For example, measurements of smFRET and polarization anisotropy with a single donor-acceptor pair have 4 detectors, and it needs 4 different labels.
-- **`timestamps_unit`**: (float) time in seconds of one unit increment in timestamps. Normally, `timestamps_t` contains integers and the unit increment is be determined by the acquisition electronics. However, `timestamps_t` can also contain floats and express the time in seconds. In this case `timestamps_unit` will set to 1.
-- **`number_confocal_spots`**: (integer) Normally its 1 for single-spot measurements. In multi-spot measurements contains the number of excitation spots.
 
 #### Detector channels
 
 The following fields identify the donor/acceptor detectors. 
 
-- **`detectors_donor`**: (array of ints) list of detectors for the donor channel. A standard smFRET measurement will have only one value. A smFRET with polarization (4 detectors) will have 2 values. For a multi-spot measurement it will contain the list of donor-channel detectors. The order matters.
-- **`detectors_acceptor`**: (array of ints) list of detectors for the acceptor channel. A standard smFRET measurement will have only one value. A smFRET with polarization (4 detectors) will have 2 values. For a multi-spot measurement it will contain the list of acceptor-channel detectors. The order matters.
+- **`timestamps_t`**: (array int or float) contains **all** the recorded timestamps
+- **`detectors_t`**: (array of ints) list of detectors for the acceptor channel. A standard smFRET measurement will have only one value. A smFRET with polarization (4 detectors) will have 2 values. For a multi-spot measurement it will contain the list of acceptor-channel detectors. The order matters.
 
 > **NOTE:** If only a single spectral channels is acquired the detector(s) can be put in either `detectors_donor` or `detectors_acceptor` but not in both.
 
@@ -28,6 +32,28 @@ The following fields identify the polarization of the detectors.
 - **`detectors_perpendicular_polarization`** (array of ints) list of detectors for the perpendicular polarization.
 
 > **NOTE:** If no polarization information is acquired these fields should be empty.
+
+### Timestamps and detector: multi-spot layout
+
+In multi-spot measurements the basic layout can be used. However to reduce RAM requirements and speed-up the reading time it is convenient to store timestamps in different arrays, one for each spot.
+
+In this case we have a **group** '/timestamps' that contains a series of arrays:
+
+- `ts_0`, `ts_1`, ... `ts_N` (where *N* is the number of spots)
+
+Each array contains all the timestamps (donor + acceptor) for the given spot. 
+
+The information about channel information (donor or acceptor) for each timestamp is stored  as boolean mask
+for the acceptor channel (timestamp is from the acceptor channel if the boolean is `True`). These boolean masks are a series of arrays in the group `/acceptor_mask`:
+
+- `A_mask_0`, `A_mask_1`, ... `A_mask_N` (where *N* is the number of spots)
+
+When using the "multi-spot layout" (that can be used in principle also for single-spot data) the following fields specific of the "basic layout" should not be present:
+
+- **`timestamps_t`**
+- **`detectors_t`**
+- **`detectors_parallel_polarization`** 
+- **`detectors_perpendicular_polarization`**
 
 ### Sample fields
 
