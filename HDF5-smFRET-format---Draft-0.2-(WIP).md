@@ -11,13 +11,14 @@ This documents describes the "Draft 0.2" of the [HDF5-smFRET file format](http:/
 - **`detectors_t`**: (array of integers) contains the detector number for each timestamp in `timestamps_t`. Each physical detector (for example donor and acceptor channels) needs to have a 
 unique label (a positive integer including zero). For example, measurements of smFRET and polarization anisotropy with a single donor-acceptor pair have 4 detectors, and it needs 4 different labels.
 - **`timestamps_unit`**: (float) time in seconds of one unit increment in timestamps. Normally, `timestamps_t` contains integers and the unit increment is be determined by the acquisition electronics. However, `timestamps_t` can also contain floats and express the time in seconds. In this case `timestamps_unit` will set to 1.
+- **`number_confocal_spots`**: (integer) Normally its 1 for single-spot measurements. In multi-spot measurements contains the number of excitation spots.
 
 #### Detector channels
 
 The following fields identify the donor/acceptor detectors. 
 
-- **`detectors_donor`**: (array of ints) list of detectors for the donor channel. A standard smFRET measurement will have only one value. A smFRET with polarization (4 detectors) will have 2 values.
-- **`detectors_acceptor`**: (array of ints) list of detectors for the acceptor channel. A standard smFRET measurement will have only one value. A smFRET with polarization (4 detectors) will have 2 values.
+- **`detectors_donor`**: (array of ints) list of detectors for the donor channel. A standard smFRET measurement will have only one value. A smFRET with polarization (4 detectors) will have 2 values. For a multi-spot measurement it will contain the list of donor-channel detectors. The order matters.
+- **`detectors_acceptor`**: (array of ints) list of detectors for the acceptor channel. A standard smFRET measurement will have only one value. A smFRET with polarization (4 detectors) will have 2 values. For a multi-spot measurement it will contain the list of acceptor-channel detectors. The order matters.
 
 > **NOTE:** If only a single spectral channels is acquired the detector(s) can be put in either `detectors_donor` or `detectors_acceptor` but not in both.
 
@@ -43,7 +44,6 @@ The group **`/setup_parameters`** contains the following fields describing the m
 
 - **`excitation_wavelength_donor`:** (float) excitation wavelength in S.I. units (meters) for the donor dye.
 - **`excitation_wavelength_acceptor`:** (float) excitation wavelength in S.I. units (meters) for the acceptor dye.
-
 
 Optional fields (they may not exist):
 
