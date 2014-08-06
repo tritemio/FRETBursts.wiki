@@ -7,12 +7,24 @@ This documents describes the "Draft 0.2" of the [HDF5-smFRET file format](http:/
 
 ### Basic data fields
 
-- **`/timestamps_t`**: (array int or float) contains **all** the recorded timestamps
-- **`/detectors_t`**: (array of integers) contains the detector number for each timestamp in `/timestamps_t`. Each physical detector (for example donor and acceptor channels) needs to have a 
+- **`timestamps_t`**: (array int or float) contains **all** the recorded timestamps
+- **`detectors_t`**: (array of integers) contains the detector number for each timestamp in `timestamps_t`. Each physical detector (for example donor and acceptor channels) needs to have a 
 unique label (a positive integer including zero). For example, measurements of smFRET and polarization anisotropy with a single donor-acceptor pair have 4 detectors, and it needs 4 different labels.
-- **`/timestamps_unit`**: (float) time in seconds of one unit increment in timestamps. Normally, `/timestamps_t` contains integers and the unit increment is be determined by the acquisition electronics. However, `/timestamps_t` can also contain floats and express the time in seconds. In this case `/timestamps_unit` will set to 1.
-- **`donor_channel`**: (array of ints) list of detectors for the donor channel. A standard smFRET measurement will have only one value. A smFRET with polarization (4 detectors) will have 2 values.
-- **`acceptor_channel`**: (array of ints) list of detectors for the acceptor channel. A standard smFRET measurement will have only one value. A smFRET with polarization (4 detectors) will have 2 values.
+- **`timestamps_unit`**: (float) time in seconds of one unit increment in timestamps. Normally, `timestamps_t` contains integers and the unit increment is be determined by the acquisition electronics. However, `timestamps_t` can also contain floats and express the time in seconds. In this case `timestamps_unit` will set to 1.
+
+#### Detector channels
+
+The following fields identify the donor/acceptor detectors. 
+
+- **`detectors_donor`**: (array of ints) list of detectors for the donor channel. A standard smFRET measurement will have only one value. A smFRET with polarization (4 detectors) will have 2 values.
+- **`detectors_acceptor`**: (array of ints) list of detectors for the acceptor channel. A standard smFRET measurement will have only one value. A smFRET with polarization (4 detectors) will have 2 values.
+
+> **NOTE:** If only a single spectral channels is acquires the detector(s) can be put in either `detectors_donor` or `detectors_acceptor` but not in both.
+
+The following fields identify the polarization of the detectors. If no polarization is measured
+
+- **`detectors_parallel_polarization`** (array of ints) list of detectors for the parallel polarization.
+- **`detectors_perpendicular_polarization`** (array of ints) list of detectors for the perpendicular polarization.
 
 ### Sample fields
 
