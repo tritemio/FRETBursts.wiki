@@ -5,7 +5,26 @@ This documents describes the "Draft 0.2" of the [HDF5-smFRET file format](http:/
 
 ##Data fields
 
+### Basic data fields
+
 - **`/timestamps_t`**: (array int or float) contains **all** the recorded timestamps
 - **`/detectors_t`**: (array of integers) contains the detector number for each timestamp in `/timestamps_t`. Each physical detector (for example donor and acceptor channels) needs to have a 
 unique label (a positive integer including zero). For example, measurements of smFRET and polarization anisotropy with a single donor-acceptor pair have 4 detectors, and it needs 4 different labels.
 - **`/timestamps_unit`**: (float) time in seconds of one unit increment in timestamps. Normally, `/timestamps_t` contains integers and the unit increment is be determined by the acquisition electronics. However, `/timestamps_t` can also contain floats and express the time in seconds. In this case `/timestamps_unit` will set to 1.
+- **`donor_channel`**: (array of ints) list of detectors for the donor channel. A standard smFRET measurement will have only one value. A smFRET with polarization (4 detectors) will have 2 values.
+- **`acceptor_channel`**: (array of ints) list of detectors for the acceptor channel. A standard smFRET measurement will have only one value. A smFRET with polarization (4 detectors) will have 2 values.
+
+### Sample fields
+
+The group **`/sample_parameters`** contains the following fields describing the sample:
+
+- **`number_of_dyes`**: (int) number of different dyes present in the samples. For a standard single-pair FRET measurement the value is 2. For donor-only or acceptor-only measurements the value should be 1. Values larger than 2 are allowed but not currently covered in this document.
+- **`donor_dye`** (string) name of the donor dye, or empty string if no donor dye is present.
+- **`acceptor_dye`** (string) name of the acceptor dye, or empty string if no acceptor dye is present.
+- **`buffer`** (string) free-form description of the sample buffer. For example 'TE50 + 1mM of TROLOX'.
+
+### Measurements setup fields
+
+The group **`/setup_parameters`** contains the following fields describing the measurement setup:
+
+
