@@ -13,19 +13,19 @@ This documents describes the "Draft 0.2" of the [HDF5-smFRET file format](http:/
 
 ### Timestamps and detector: basic layout
 
+Timestamps and corresponding detectors:
+
 - **`timestamps_t`**: (array int or float) contains **all** the recorded timestamps
 - **`detectors_t`**: (array of integers) contains the detector number for each timestamp in `timestamps_t`. Each physical detector (for example donor and acceptor channels) needs to have a 
 unique label (a positive integer including zero). For example, measurements of smFRET and polarization anisotropy with a single donor-acceptor pair have 4 detectors, and it needs 4 different labels.
 
-#### Detector channels
-
-The following fields identify the donor/acceptor detectors. 
+Donor/acceptor detector information: 
 
 - **`detectors_donor`**: (array of ints) list of detectors for the donor channel. A standard smFRET measurement will have only one value. A smFRET with polarization (4 detectors) will have 2 values. For a multi-spot measurement it will contain the list of donor-channel detectors. The order matters.
 - **`detectors_acceptor`**: (array of ints) list of detectors for the acceptor channel. A standard smFRET measurement will have only one value. A smFRET with polarization (4 detectors) will have 2 values. For a multi-spot measurement it will contain the list of acceptor-channel detectors. The order matters.
 > **NOTE:** If only a single spectral channels is acquired the detector(s) can be put in either `detectors_donor` or `detectors_acceptor` but not in both.
 
-The following fields identify the polarization of the detectors.
+Polarization information:
 
 - **`detectors_parallel_polarization`** (array of ints) list of detectors for the parallel polarization.
 - **`detectors_perpendicular_polarization`** (array of ints) list of detectors for the perpendicular polarization.
