@@ -9,6 +9,7 @@ This documents describes the "Draft 0.2" of the [HDF5-smFRET file format](http:/
 
 - **`timestamps_unit`**: (float) time in seconds of one unit increment in timestamps. Normally, timestamps are integers and the unit increment is determined by the acquisition electronics. However, timestamps can also be floats and express the time in seconds. In this case `timestamps_unit` will set to 1.
 - **`number_confocal_spots`**: (integer) Normally its 1 for single-spot measurements. In multi-spot measurements contains the number of excitation spots.
+- **`ALEX`**: (boolean) tells if the measurements used excitation alternation.
 
 
 ### Timestamps and detector: basic layout
