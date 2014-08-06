@@ -36,16 +36,18 @@ Polarization information:
 
 In multi-spot measurements the basic layout can be used. However to reduce RAM requirements and speed-up the reading time it is convenient to store timestamps in different arrays, one for each spot.
 
-In this case we have a **group** '/timestamps' that contains a series of arrays:
+In this case we have a **group** `/timestamps` that contains a series of arrays:
 
 - `ts_0`, `ts_1`, ... `ts_N` (where *N* is the number of spots)
 
 Each array contains all the timestamps (donor + acceptor) for the given spot. 
 
-The information about channel information (donor or acceptor) for each timestamp is stored  as boolean mask
-for the acceptor channel (timestamp is from the acceptor channel if the boolean is `True`). These boolean masks are a series of arrays in the group `/acceptor_mask`:
+The information about acquisition channel (i.e. donor or acceptor) for each timestamp is stored  
+in a boolean mask for the acceptor channel (a timestamp is from the acceptor channel if the boolean is `True`). These boolean masks are a series of arrays in the group `/acceptor_mask`:
 
 - `A_mask_0`, `A_mask_1`, ... `A_mask_N` (where *N* is the number of spots)
+
+Like for the `/timestamps` group there is one array per excitation spot. Each array in `/acceptor_mask` is the boolean mask for the corresponding array in `/timestamps` (for `A_mask_0` -> `ts_0`, etc...).
 
 When using the "multi-spot layout" (that can be used in principle also for single-spot data) the following fields specific of the "basic layout" should not be present:
 
@@ -76,4 +78,3 @@ Optional fields (they may not exist):
 - **`excitation_power_acceptor``** (float) excitation power in S.I. units (W) for the acceptor dye.
 
 - **`detector_type`** (table): first column is the integer containing with the detector label. The second column is a 128-char string with detector name. For example 'MPD red-enhanced gen. 1'.
-
