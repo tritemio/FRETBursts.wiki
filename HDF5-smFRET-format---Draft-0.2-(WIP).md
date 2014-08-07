@@ -56,8 +56,7 @@ In this case we have a **group** `/timestamps` that contains a series of arrays:
 
 Each array contains all the timestamps (donor + acceptor) for the given spot. 
 
-The information about acquisition channel (i.e. donor or acceptor) for each timestamp is stored  
-in a boolean mask for the acceptor channel (a timestamp is from the acceptor channel if the boolean is `True`). These boolean masks are a series of arrays in the group `/acceptor_mask`:
+The information about acquisition channel (i.e. donor or acceptor) for each timestamp is stored in a boolean mask for the acceptor channel (a timestamp is from the acceptor channel if the boolean is `True`). These boolean masks are a series of arrays in the group `/acceptor_mask`:
 
 - `A_mask_0`, `A_mask_1`, ... `A_mask_N` (where *N* is the number of spots)
 
