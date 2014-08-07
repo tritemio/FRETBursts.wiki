@@ -3,12 +3,16 @@ This documents describes the "Draft 0.2" of the [HDF5-smFRET file format](http:/
 > **NOTE:** This is currently a work-in-progress. 
 >Comments and suggestions are encouraged from all the interested parties.
 
-# Some points open for discussion
+## Some points open for discussion
 
 - Is there any important missing information?
 - Discuss which fields are optional and which are mandatory (sample and instrumentation info?)
 - Discuss general layout: which groups (i.e. "folder") to create inside the file
 - Discuss naming conventions (use short or long names?)
+
+## Metadata
+
+An attribute of the root node must include a string with the name of the format (i.e. 'HDF5-smFRET' or something more descriptive) and a version of the format to preserve backward and forward compatibility.
 
 ##Data fields
 
@@ -105,3 +109,8 @@ Optional fields (they may not exist):
 - **`excitation_power_acceptor`** (float) excitation power in S.I. units (W) for the acceptor dye.
 
 - **`detector_type`** (table): first column is the integer containing with the detector label. The second column is a 128-char string with detector name. For example 'MPD red-enhanced gen. 1'.
+
+### Additional fields
+
+Any additional user-defined fields should be allowed. To make sure we can in the future use new names without conflicting with user-defined fields all the custom data should be contained in a specific group, named for example `user_data`.
+
