@@ -62,6 +62,8 @@ When using the "multi-spot layout" (that can be used in principle also for singl
 
 - **`timestamps_t`**
 - **`detectors_t`**
+- **`detectors_donor`**
+- **`detectors_acceptor`**
 - **`detectors_parallel_polarization`** 
 - **`detectors_perpendicular_polarization`**
 
