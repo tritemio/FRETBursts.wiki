@@ -11,6 +11,6 @@ Here we collect a range of information related to the
 Index
 =====
 
-List of page in this wiki:
+List of pages in this wiki:
 
 * [[HDF5 smFRET format Draft 0.2 (WIP)|HDF5-smFRET-format---Draft-0.2-(WIP)]]
