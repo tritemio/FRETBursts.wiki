@@ -36,6 +36,7 @@ Donor/acceptor detector information:
 
 - **`detectors_donor`**: (array of ints) list of detectors for the donor channel. A standard smFRET measurement will have only one value. A smFRET with polarization (4 detectors) will have 2 values. For a multi-spot measurement it will contain the list of donor-channel detectors. The order matters.
 - **`detectors_acceptor`**: (array of ints) list of detectors for the acceptor channel. A standard smFRET measurement will have only one value. A smFRET with polarization (4 detectors) will have 2 values. For a multi-spot measurement it will contain the list of acceptor-channel detectors. The order matters.
+
 > **NOTE:** If only a single spectral channels is acquired the detector(s) can be put in either `detectors_donor` or `detectors_acceptor` but not in both.
 
 Polarization information:
