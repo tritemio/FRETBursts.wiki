@@ -5,10 +5,10 @@ This documents describes the "Draft 0.2" of the [HDF5-smFRET file format](http:/
 
 #TODO
 
-- Discuss naming conventions
-- Discuss which fields are optional and which are mandatory
-- Discuss general layout
-
+- Is there any important missing information?
+- Discuss which fields are optional and which are mandatory (sample and instrumentation info?)
+- Discuss general layout: which groups (i.e. "folder") to create inside the file
+- Discuss naming conventions (use short or long names?)
 
 ##Data fields
 
