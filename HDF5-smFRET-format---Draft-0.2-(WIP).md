@@ -3,7 +3,7 @@ This documents describes the "Draft 0.2" of the [HDF5-smFRET file format](http:/
 > **NOTE:** This is currently a work-in-progress. 
 >Comments and suggestions are encouraged from all the interested parties.
 
-#TODO
+# Some points open for discussion
 
 - Is there any important missing information?
 - Discuss which fields are optional and which are mandatory (sample and instrumentation info?)
