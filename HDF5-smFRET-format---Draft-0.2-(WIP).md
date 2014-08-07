@@ -101,7 +101,7 @@ The group **`/setup_parameters`** contains the following fields describing the m
 
 Optional fields (they may not exist):
 
-- **`excitation_power_donor``** (float) excitation power in S.I. units (W) for the donor dye.
-- **`excitation_power_acceptor``** (float) excitation power in S.I. units (W) for the acceptor dye.
+- **`excitation_power_donor`** (float) excitation power in S.I. units (W) for the donor dye.
+- **`excitation_power_acceptor`** (float) excitation power in S.I. units (W) for the acceptor dye.
 
 - **`detector_type`** (table): first column is the integer containing with the detector label. The second column is a 128-char string with detector name. For example 'MPD red-enhanced gen. 1'.
