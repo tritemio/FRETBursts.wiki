@@ -6,7 +6,9 @@ This documents describes the "Draft 0.2" of the [HDF5-smFRET file format](http:/
 ## Some points open for discussion
 
 - Is there any important missing information?
+
   I believe we can make this file format more general without sacrificing usability.  Rather than "smFRET" file format, I would envision it as something more generic as a "Photon List".  This photon list can be visualized as a 2D table where each photon is a row, and each piece of information is a column.  For a photon list, there is automatically a "Photon Time" column.  Additional columns such as "channel" and "nanotime" can be defined at will.  Additional "virtual columns" are defined as calculations on existing columns.  For example the laser alternations in "ALEX" methods can be simply calculated from the "Photon Time" column.  For confocal scans, the x, y, and z positions can likewise be calculated from the "Photon Time".  I think using this format, we can handle a large variety of photon data.
+
 - Discuss which fields are optional and which are mandatory (sample and instrumentation info?)
 - Discuss general layout: which groups (i.e. "folder") to create inside the file
 - Discuss naming conventions (use short or long names?)
