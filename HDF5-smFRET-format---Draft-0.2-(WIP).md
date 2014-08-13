@@ -22,7 +22,7 @@ An attribute of the root node must include a string with the name of the format 
 ### General fields:
 
 - **`timestamps_unit`**: (float) time in seconds of 1-unit increment in timestamps. Normally, timestamps are integers and the unit increment is determined by the acquisition electronics. However, timestamps can also be floats and express the time in seconds. In this case `timestamps_unit` will set to 1.
-- **`number_confocal_spots`**: (integer) Normally its 1 for single-spot measurements. In multi-spot measurements contains the number of excitation spots.
+- **`number_confocal_spots`**: (integer) Normally it is 1 for single-spot measurements. In multi-spot measurements contains the number of excitation spots.
 - **`ALEX`**: (boolean) tells if the measurements used excitation alternation.
 - **`alternation_period`** (integer or float): the duration of the excitation alternation using the same units as the timestamps. The alternation period in seconds is obtained by multiplying `alternation_period` by `timestamps_unit`. This field is present only for ALEX data.
 
@@ -35,7 +35,7 @@ All the *photon-data* is contained in a group named `/photon_data`. This group c
 
 The arrays in this folder can only have a pre-defined set of names (corresponding to specific photon quantities). Any other photon-data that is not defined here can be add as a custom field by putting the corresponding array in the `user` group (specifically '/photon_data/user/'). This requirement is needed to assure forward-compatibility of user-defined fields with future versions of this format.
 
-> **OPEN QUESTION:** Should we require that any of this array **must** exists? For example we can we allow nanotime information without timestamps. Or, is the lack of `detector_t` allowed (would be redundant when only a single detector is used)? I lean toward requiring at least the presence of `timestamps_t`.
+> **OPEN QUESTION:** Should we require that any of this array **must** exists? For example can we allow nanotime information without timestamps? Or, should we allow a missing `detector_t` (would be redundant when only a single detector is used)? I lean toward requiring at least the presence of `timestamps_t`.
 
 #### Photon-data arrays
 
