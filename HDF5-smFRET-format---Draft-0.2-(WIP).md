@@ -27,7 +27,17 @@ An attribute of the root node must include a string with the name of the format 
 - **`alternation_period`** (integer or float): the duration of the excitation alternation using the same units as the timestamps. The alternation period in seconds is obtained by multiplying `alternation_period` by `timestamps_unit`. This field is present only for ALEX data.
 
 
-### Timestamps and detector: basic layout
+### Basic layout for "photon-data"
+
+The *"photon-data"* is any piece of information specific of a photon. For example a timestamp, detector number or polarization are all *photon-data*.
+
+All the *photon-data* is contained in a group named `/photon_data`. This group contains different arrays, one for each type of data. All the arrays in this group have the same length (or in general the same number of rows) equal to the number of photons in a measurement.
+
+The arrays in this folder can only have a pre-defined set of names (corresponding to specific photon quantities). Any other photon-data that is not defined here can be add as a custom field by putting the corresponding array in the `user` group (specifically '/photon_data/user/'). This requirement is needed to assure forward-compatibility of user-defined fields with future versions of this format.
+
+> **OPEN QUESTION:** Should we require that any of this array **must** exists? For example we can we allow nanotime information without timestamps. Or, is the lack of `detector_t` allowed (would be redundant when only a single detector is used)? I lean toward requiring at least the presence of `timestamps_t`.
+
+#### Photon-data arrays
 
 Timestamps and corresponding detectors:
 
@@ -35,19 +45,19 @@ Timestamps and corresponding detectors:
 - **`detectors_t`**: (array of integers) contains the detector number for each timestamp in `timestamps_t`. Each physical detector (for example donor and acceptor channels) needs to have a 
 unique label (a positive integer including zero). For example, measurements of smFRET and polarization anisotropy with a single donor-acceptor pair have 4 detectors, and it needs 4 different labels.
 
-Donor/acceptor detector information: 
+For FRET data the donor/acceptor detector information is stored in: 
 
 - **`detectors_donor`**: (array of ints) list of detectors for the donor channel. A standard smFRET measurement will have only one value. A smFRET with polarization (4 detectors) will have 2 values. For a multi-spot measurement it will contain the list of donor-channel detectors. The order matters.
 - **`detectors_acceptor`**: (array of ints) list of detectors for the acceptor channel. A standard smFRET measurement will have only one value. A smFRET with polarization (4 detectors) will have 2 values. For a multi-spot measurement it will contain the list of acceptor-channel detectors. The order matters.
 
-> **NOTE:** If only a single spectral channels is acquired the detector(s) can be put in either `detectors_donor` or `detectors_acceptor` but not in both.
+> **NOTE:** If only a single spectral channels is acquired the detector(s) can be put in either `detectors_donor` or `detectors_acceptor` but not in both. These arrays may be omitted when not relevant.
 
 Polarization information:
 
 - **`detectors_parallel_polarization`** (array of ints) list of detectors for the parallel polarization.
 - **`detectors_perpendicular_polarization`** (array of ints) list of detectors for the perpendicular polarization.
 
-> **NOTE:** If no polarization information is acquired these fields should be empty.
+> **NOTE:** If no polarization information is acquired these fields should be empty, or they can be omitted.
 
 ### Timestamps and detector: multi-spot layout
 
