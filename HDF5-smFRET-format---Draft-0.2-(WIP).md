@@ -46,7 +46,7 @@ The arrays in this folder can only have a pre-defined set of names (correspondin
 Timestamps and corresponding detectors:
 
 - **`timestamps`**: (array int or float) contains **all** the recorded timestamps
-- **`detectors`**: (array of integers) contains the detector number for each timestamp in `timestamps_t`. Each physical detector (for example donor and acceptor channels) needs to have a 
+- **`detectors`**: (array of integers) contains the detector number for each timestamp in `timestamps`. Each physical detector (for example donor and acceptor channels) needs to have a 
 unique label (a positive integer including zero). For example, measurements of smFRET and polarization anisotropy with a single donor-acceptor pair have 4 detectors, and it needs 4 different labels.
 
 > **NOTE**: Even in measurements with a single detector we require a `detectors` array. In this case it will contains only a single integer (i.e. 0). The HDF5 compression makes sure this array will take minimal disk space.
