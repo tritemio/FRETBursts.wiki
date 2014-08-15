@@ -65,7 +65,7 @@ Arrays in the `photon_data` group can have additional associated information tha
 
 #### Detectors "specs"
 
-If detectors are divided in donor/acceptor and/or parallel/perpendicular polarization, we require the following arrays:
+If there is data about which detectors is donor/acceptor and/or parallel/perpendicular polarization, we then the following arrays must be used:
 
 - **`detectors_specs/donor`**: (array of ints) list of detectors for the donor channel. A standard smFRET measurement will have only one value. A smFRET with polarization (4 detectors) will have 2 values. For a multi-spot measurement it will contain the list of donor-channel detectors. The order matters.
 - **`detectors_specs/acceptor`**: (array of ints) list of detectors for the acceptor channel. A standard smFRET measurement will have only one value. A smFRET with polarization (4 detectors) will have 2 values. For a multi-spot measurement it will contain the list of acceptor-channel detectors. The order matters.
