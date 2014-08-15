@@ -5,10 +5,6 @@ This documents describes the "Draft 0.2" of the [HDF5-smFRET file format](http:/
 
 ## Some points open for discussion
 
-- Is there any important missing information?
-
-  I believe we can make this file format more general without sacrificing usability.  Rather than "smFRET" file format, I would envision it as something more generic as a "Photon List".  This photon list can be visualized as a 2D table where each photon is a row, and each piece of information is a column.  For a photon list, there is automatically a "Photon Time" column.  Additional columns such as "channel" and "nanotime" can be defined at will.  Additional "virtual columns" are defined as calculations on existing columns.  For example the laser alternations in "ALEX" methods can be simply calculated from the "Photon Time" column.  For confocal scans, the x, y, and z positions can likewise be calculated from the "Photon Time".  I think using this format, we can handle a large variety of photon data.
-
 - Discuss which fields are optional and which are mandatory (sample and instrumentation info?)
 - Discuss general layout: which groups (i.e. "folder") to create inside the file
 - Discuss naming conventions (use short or long names?)
@@ -19,12 +15,22 @@ An attribute of the root node must include a string with the name of the format 
 
 ##Data fields
 
-### General fields:
+### Required fields in '/':
 
 - **`timestamps_unit`**: (float) time in seconds of 1-unit increment in timestamps. Normally, timestamps are integers and the unit increment is determined by the acquisition electronics. However, timestamps can also be floats and express the time in seconds. In this case `timestamps_unit` will set to 1.
 - **`number_confocal_spots`**: (integer) Normally it is 1 for single-spot measurements. In multi-spot measurements contains the number of excitation spots.
-- **`ALEX`**: (boolean) tells if the measurements used excitation alternation.
+- **`ALEX`**: (boolean) if True the measurements uses alternated excitation.
+- **`lifetime`**: (boolean) if True the data contains nanotimes from TCSPC hardware
+
+> **OPEN QUESTION**: How to handle the case of 2 laser excitation and only 1 laser alternation?
+
+### Required fields in '/' when `ALEX`
+
 - **`alternation_period`** (integer or float): the duration of the excitation alternation using the same units as the timestamps. The alternation period in seconds is obtained by multiplying `alternation_period` by `timestamps_unit`. This field is present only for ALEX data.
+
+### Required fields in '/' when `lifetime`
+
+- **`nanotimes_unit`**: (float) time in seconds of the TCSPC bin. Note that, as opposed to timestamps, nanotimes are required to be integers (the raw values provided by the TCSPC board).
 
 
 ### Basic layout for "photon-data"
@@ -33,33 +39,67 @@ The *"photon-data"* is any piece of information specific of a photon. For exampl
 
 All the *photon-data* is contained in a group named `/photon_data`. This group contains different arrays, one for each type of data. All the arrays in this group have the same length (or in general the same number of rows) equal to the number of photons in a measurement.
 
-The arrays in this folder can only have a pre-defined set of names (corresponding to specific photon quantities). Any other photon-data that is not defined here can be add as a custom field by putting the corresponding array in the `user` group (specifically '/photon_data/user/'). This requirement is needed to assure forward-compatibility of user-defined fields with future versions of this format.
+The arrays in this folder can only have a pre-defined set of names (corresponding to specific photon quantities). Any other photon-data that is not defined here can be saved as an array inside the `user` group (specifically '/photon_data/user/'). This requirement is needed to assure forward-compatibility of user-defined fields with future versions of this format.
 
-> **OPEN QUESTION:** Should we require that any of this array **must** exists? For example can we allow nanotime information without timestamps? Or, should we allow a missing `detector_t` (would be redundant when only a single detector is used)? I lean toward requiring at least the presence of `timestamps_t`.
-
-#### Photon-data arrays
+#### Required Photon-data arrays
 
 Timestamps and corresponding detectors:
 
-- **`timestamps_t`**: (array int or float) contains **all** the recorded timestamps
-- **`detectors_t`**: (array of integers) contains the detector number for each timestamp in `timestamps_t`. Each physical detector (for example donor and acceptor channels) needs to have a 
+- **`timestamps`**: (array int or float) contains **all** the recorded timestamps
+- **`detectors`**: (array of integers) contains the detector number for each timestamp in `timestamps_t`. Each physical detector (for example donor and acceptor channels) needs to have a 
 unique label (a positive integer including zero). For example, measurements of smFRET and polarization anisotropy with a single donor-acceptor pair have 4 detectors, and it needs 4 different labels.
 
-For FRET data the donor/acceptor detector information is stored in: 
+> **NOTE**: Even in measurements with a single detector we require a `detectors` array. In these case it will contains only a single integer (i.e. 0). The HDF5 compression makes sure this array will take minimal disk space.
 
-- **`detectors_donor`**: (array of ints) list of detectors for the donor channel. A standard smFRET measurement will have only one value. A smFRET with polarization (4 detectors) will have 2 values. For a multi-spot measurement it will contain the list of donor-channel detectors. The order matters.
-- **`detectors_acceptor`**: (array of ints) list of detectors for the acceptor channel. A standard smFRET measurement will have only one value. A smFRET with polarization (4 detectors) will have 2 values. For a multi-spot measurement it will contain the list of acceptor-channel detectors. The order matters.
+#### Optional Photon-data arrays
 
-> **NOTE:** If only a single spectral channels is acquired the detector(s) can be put in either `detectors_donor` or `detectors_acceptor` but not in both. These arrays may be omitted when not relevant.
+- **`nanotime`** (array of int) contains the TCSPC nanotimes. This array is only required if `/lifetime` is True.
 
-Polarization information:
+- **`particles`**: particle label (number) for each timestamp. This optional array is used when the data comes from a simulation that provides the particle information.
 
-- **`detectors_parallel_polarization`** (array of ints) list of detectors for the parallel polarization.
-- **`detectors_perpendicular_polarization`** (array of ints) list of detectors for the perpendicular polarization.
+#### Photon-data "specs"
 
-> **NOTE:** If no polarization information is acquired these fields should be empty, or they can be omitted.
+Arrays in the `photon_data` group can have additional associated information that  **is not** "photon-data" (i.e. is not an array with one element per photon). This data is stored in a group with a **`_specs`** suffix.
 
-### Timestamps and detector: multi-spot layout
+#### Detectors "specs"
+
+If detectors are divided in donor/acceptor and/or parallel/perpendicular polarization, we require the following arrays:
+
+- **`detectors_specs/donor`**: (array of ints) list of detectors for the donor channel. A standard smFRET measurement will have only one value. A smFRET with polarization (4 detectors) will have 2 values. For a multi-spot measurement it will contain the list of donor-channel detectors. The order matters.
+- **`detectors_specs/acceptor`**: (array of ints) list of detectors for the acceptor channel. A standard smFRET measurement will have only one value. A smFRET with polarization (4 detectors) will have 2 values. For a multi-spot measurement it will contain the list of acceptor-channel detectors. The order matters.
+- **`detectors_specs/polarization_parallel`** (array of ints) list of detectors for the parallel polarization.
+- **`detectors_specs/polarization_perpendicular`** (array of ints) list of detectors for the perpendicular polarization.
+
+Additional specs can be saved in `detectors_specs/user/`.
+
+> **NOTE 1:** If only a single spectral channels is acquired the detector(s) can be put in either `detectors_donor` or `detectors_acceptor` but not in both. These arrays may be omitted when not relevant.
+
+> **NOTE 2:** If no polarization information is acquired these fields should be empty, or they can be omitted.
+
+#### Nanotime "specs"
+
+When the `nanotimes` array is present it is required to provide also the following specs:
+
+- **`tcspc_bin`**: (float) TCSPC bin-size in seconds. The same as `/nanotime_unit`.
+- **`tcspc_nbins`**: (int) TCSPC number of bins.
+- **`tcspc_range`**: (float) Full-scale range of the TCSPC hardware.
+
+> **QUESTION 1** Should we keep both `tcspc_bin` and `/nanotime_unit` even though they contain the same number?
+
+> **QUESTION 2** In principle `tcspc_range` is `tcspc_bin*tcspc_nbins`. It is redundant?
+
+> **TENTATIVE ANSWER**: In both cases we are talking of a single float. It may be just more convenient to have this minimal redundancy that will ease reading the data.
+
+Optionally, if data comes from simulations it can contain the following specs:
+
+- **`tau_accept_only`**: (float) Intrinsic Acceptor lifetime in seconds.
+- **`tau_donor_only`**: (float) Intrinsic Donor lifetime.
+- **`tau_fret_donor`**: (float) Donor lifetime in presence of Acceptor.
+- **`tau_fret_trans`**: (float) FRET energy transfer lifetime. Inverse of the rate of D*A -> DA*.
+
+Additional specs can be saved in `nanotime_specs/user/`.
+
+### Timestamps and detector: multi-spot layout (TO BE UPDATED)
 
 In multi-spot measurements the basic layout can be used. However to reduce RAM requirements and speed-up the reading time it is convenient to store timestamps in different arrays, one for each spot.
 
@@ -83,21 +123,6 @@ When using the "multi-spot layout" (that can be used in principle also for singl
 - **`detectors_acceptor`**
 - **`detectors_parallel_polarization`** 
 - **`detectors_perpendicular_polarization`**
-
-### TCSPC-specific fields (optional)
-
-Used in conjunction with the "basic layout":
-
-- **`nanotime`**: TCSPC photon arrival time (nanotime)
-- **`nanotime_params`** (group): TCSPC hardware and lifetime data parameters
-
-### Simulation-specific fields (optional)
-
-When data comes from simulation and it is known which particle emitted each timestamp this information can be saved in the following field.
-
-Used in conjunction with the "basic layout":
-
-- **`particles`**: particle label (number) for each timestamp.
 
 
 ### Sample fields
