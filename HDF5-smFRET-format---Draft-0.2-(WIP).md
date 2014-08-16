@@ -68,8 +68,8 @@ If there is data about which detectors is donor/acceptor and/or parallel/perpend
 
 - **`detectors_specs/donor`**: (array of ints) list of detectors for the donor channel. A standard smFRET measurement will have only one value. A smFRET with polarization (4 detectors) will have 2 values. For a multi-spot measurement it will contain the list of donor-channel detectors. The order matters.
 - **`detectors_specs/acceptor`**: (array of ints) list of detectors for the acceptor channel. A standard smFRET measurement will have only one value. A smFRET with polarization (4 detectors) will have 2 values. For a multi-spot measurement it will contain the list of acceptor-channel detectors. The order matters.
-- **`detectors_specs/polarization_parallel`** (array of ints) list of detectors for the parallel polarization.
-- **`detectors_specs/polarization_perpendicular`** (array of ints) list of detectors for the perpendicular polarization.
+- **`detectors_specs/polariz_paral`** (array of ints) list of detectors for the parallel polarization.
+- **`detectors_specs/polariz_perp`** (array of ints) list of detectors for the perpendicular polarization.
 
 Additional specs can be saved in `detectors_specs/user/`.
 
