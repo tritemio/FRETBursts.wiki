@@ -104,10 +104,16 @@ Arrays in the `photon_data` group can have additional associated information tha
 
 If there is data about which detectors is donor/acceptor and/or parallel/perpendicular polarization, we then the following arrays must be used:
 
-- **`detectors_specs/donor`**: (array of ints) list of detectors for the donor channel. A standard smFRET measurement will have only one value. A smFRET with polarization (4 detectors) will have 2 values. For a multi-spot measurement it will contain the list of donor-channel detectors. The order matters.
-- **`detectors_specs/acceptor`**: (array of ints) list of detectors for the acceptor channel. A standard smFRET measurement will have only one value. A smFRET with polarization (4 detectors) will have 2 values. For a multi-spot measurement it will contain the list of acceptor-channel detectors. The order matters.
-- **`detectors_specs/polariz_paral`** (array of ints) list of detectors for the parallel polarization.
-- **`detectors_specs/polariz_perp`** (array of ints) list of detectors for the perpendicular polarization.
+This fields are defined inside `detectors_specs`:
+
+- **`donor`**: (array of ints) list of detectors for the donor channel. A standard smFRET measurement will have only one value. A smFRET with polarization (4 detectors) will have 2 values. For a multi-spot measurement it will contain the list of donor-channel detectors. The order matters.
+- **`acceptor`**: (array of ints) list of detectors for the acceptor channel. A standard smFRET measurement will have only one value. A smFRET with polarization (4 detectors) will have 2 values. For a multi-spot measurement it will contain the list of acceptor-channel detectors. The order matters.
+- **`polariz_paral`** (array of ints) list of detectors for the parallel polarization.
+- **`polariz_perp`** (array of ints) list of detectors for the perpendicular polarization.
+- **`donor_alex_on`**: (2-elements array, ints): The start and stop values identifying the donor emission period. Used only in us-ALEX measurements.
+- **`acceptor_alex_on`**: (2-elements array, ints): The start and stop values identifying the acceptor emission period. Used only in us-ALEX measurements.
+
+> **NOTE:** The fields `donor_alex_on` and `acceptor_alex_on` allow to obtain selection photons detected during donor or acceptor excitation. After computing the array `A` = `timestamps` MODULO `alternation_period`, a selection of photon emitted during the donor (acceptor) period is obtained by `A > donor_alex_on[0] and A < donor_alex_on[1]` when `donor_alex_on[0] < donor_alex_on[1]` (internal range) or by `A > donor_alex_on[0] or A < donor_alex_on[1]` when `donor_alex_on[0] > donor_alex_on[1]` (external range).
 
 Additional specs can be saved in `detectors_specs/user/`.
 
