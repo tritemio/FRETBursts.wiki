@@ -53,7 +53,7 @@ In the root group:
 
 - **`timestamps_unit`**: (float) time in seconds of 1-unit increment in timestamps. Normally, timestamps are integers and the unit increment is determined by the acquisition electronics. However, timestamps can also be floats and express the time in seconds. In this case `timestamps_unit` will set to 1.
 - **`num_spots`**: (integer) Normally it is 1 for single-spot measurements. In multi-spot measurements contains the number of excitation or detection spots.
-- **`ALEX`**: (boolean) if True the measurements uses alternated excitation.
+- **`alex`**: (boolean) if True the measurements uses alternated excitation.
 - **`lifetime`**: (boolean) if True the data contains nanotimes from TCSPC hardware
 
 > **OPEN QUESTION**: How to handle the case of 2 laser excitation and only 1 laser alternation?
