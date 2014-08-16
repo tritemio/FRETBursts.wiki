@@ -58,11 +58,22 @@ In the root group:
 
 > **OPEN QUESTION**: How to handle the case of 2 laser excitation and only 1 laser alternation?
 
-### Required parameters when `ALEX`
+### us-ALEX parameters
 
-In the root group:
+The following parameters are mandatory for us-ALEX data. In the root group:
 
 - **`alternation_period`** (integer or float): the duration of the excitation alternation using the same units as the timestamps. The alternation period in seconds is obtained by multiplying `alternation_period` by `timestamps_unit`. This field is present only for ALEX data.
+
+The following parameters are optional for us-ALEX data. In the root group:
+
+- **`alex_donor_period`**: (2-elements array, ints): The start and stop values identifying the donor emission period. Used only in us-ALEX measurements.
+- **`alex_acceptor_period`**: (2-elements array, ints): The start and stop values identifying the acceptor emission period. Used only in us-ALEX measurements.
+
+> **NOTE:** The fields `donor_alex_on` and `acceptor_alex_on` allow to obtain selections of photons detected during donor or acceptor excitation. As an example let define the array `A` = "`timestamps` MODULO `alternation_period`" and call the values in `donor_alex_on` and `acceptor_alex_on` (`start`, `stop`). A selection of photon emitted during the donor (acceptor) period is obtained by applying one of these two conditions: 
+>
+> - `A > donor_alex_on[0] and A < donor_alex_on[1]` when `donor_alex_on[0] < donor_alex_on[1]` (*internal range*) 
+> - `A > donor_alex_on[0] or A < donor_alex_on[1]` when `donor_alex_on[0] > donor_alex_on[1]` (*external range*).
+
 
 ### Required parameters when `lifetime`
 
@@ -110,10 +121,6 @@ This fields are defined inside `detectors_specs`:
 - **`acceptor`**: (array of ints) list of detectors for the acceptor channel. A standard smFRET measurement will have only one value. A smFRET with polarization (4 detectors) will have 2 values. For a multi-spot measurement it will contain the list of acceptor-channel detectors. The order matters.
 - **`polariz_paral`** (array of ints) list of detectors for the parallel polarization.
 - **`polariz_perp`** (array of ints) list of detectors for the perpendicular polarization.
-- **`donor_alex_on`**: (2-elements array, ints): The start and stop values identifying the donor emission period. Used only in us-ALEX measurements.
-- **`acceptor_alex_on`**: (2-elements array, ints): The start and stop values identifying the acceptor emission period. Used only in us-ALEX measurements.
-
-> **NOTE:** The fields `donor_alex_on` and `acceptor_alex_on` allow to obtain selection photons detected during donor or acceptor excitation. After computing the array `A` = `timestamps` MODULO `alternation_period`, a selection of photon emitted during the donor (acceptor) period is obtained by `A > donor_alex_on[0] and A < donor_alex_on[1]` when `donor_alex_on[0] < donor_alex_on[1]` (internal range) or by `A > donor_alex_on[0] or A < donor_alex_on[1]` when `donor_alex_on[0] > donor_alex_on[1]` (external range).
 
 Additional specs can be saved in `detectors_specs/user/`.
 
