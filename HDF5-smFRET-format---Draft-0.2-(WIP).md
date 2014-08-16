@@ -58,7 +58,7 @@ In the root group:
 
 > **OPEN QUESTION**: How to handle the case of 2 laser excitation and only 1 laser alternation?
 >
-> **ANSWER:** By defining for a range acceptor excitation period (`alex_period_acceptor`) that selects all the photons (i.e. `(0, alex_period)`). 
+> **ANSWER:** By defining a range for the acceptor excitation period (`alex_period_acceptor`) that selects all the photons (i.e. `(0, alex_period)`). 
 
 ### us-ALEX parameters
 
