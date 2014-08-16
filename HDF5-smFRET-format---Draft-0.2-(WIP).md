@@ -57,19 +57,21 @@ In the root group:
 - **`lifetime`**: (boolean) if True the data contains nanotimes from TCSPC hardware
 
 > **OPEN QUESTION**: How to handle the case of 2 laser excitation and only 1 laser alternation?
+>
+> **ANSWER:** By defining for a range acceptor excitation period (`alex_period_acceptor`) that selects all the photons (i.e. `(0, alex_period)`). 
 
 ### us-ALEX parameters
 
 The following parameters are mandatory for us-ALEX data (`ALEX == True`). In the root group:
 
-- **`alex_period`** (integer or float): the duration of the excitation alternation using the same units as the timestamps. The alternation period in seconds is obtained by multiplying `alternation_period` by `timestamps_unit`. This field is present only for ALEX data.
+- **`alex_period`** (integer or float): the duration of the excitation alternation using the same units as the timestamps. The alternation period in seconds is obtained by multiplying `alex_period` by `timestamps_unit`. This field is present only for ALEX data.
 
 The following parameters are optional for us-ALEX data. In the root group:
 
-- **`alex_period_donor`**: (2-elements array, ints): The start and stop values identifying the donor emission period. Used only in us-ALEX measurements.
-- **`alex_period_acceptor`**: (2-elements array, ints): The start and stop values identifying the acceptor emission period. Used only in us-ALEX measurements.
+- **`alex_period_donor`**: (2-elements array, ints): The start and stop values identifying the donor emission period. Same units as `timestamps`. Used only in us-ALEX measurements.
+- **`alex_period_acceptor`**: (2-elements array, ints): The start and stop values identifying the acceptor emission period. Same units as `timestamps`. Used only in us-ALEX measurements.
 
-> **NOTE:** The fields `alex_period_donor` and `alex_period_acceptor` allow to obtain selections of photons detected during donor or acceptor excitation. As an example let define the array `A` = "`timestamps` MODULO `alternation_period`" and call the values in `alex_period_donor` and `alex_period_acceptor` (`start`, `stop`). A selection of photon emitted during the donor (acceptor) period is obtained by applying one of these two conditions: 
+> **NOTE:** The fields `alex_period_donor` and `alex_period_acceptor` allow to obtain selections of photons detected during donor or acceptor excitation. As an example let define the array `A` = "`timestamps` MODULO `alex_period`" and call the values in `alex_period_donor` and `alex_period_acceptor` (`start`, `stop`). A selection of photon emitted during the donor (acceptor) period is obtained by applying one of these two conditions: 
 >
 > - `(A > start) and (A < stop)` when `start < stop` (*internal range*) 
 > - `(A > start) or  (A < stop)` when `start > stop` (*external range*).
