@@ -3,15 +3,47 @@ This documents describes the "Draft 0.2" of the [HDF5-smFRET file format](http:/
 > **NOTE:** This is currently a work-in-progress. 
 >Comments and suggestions are encouraged from all the interested parties.
 
-## Some points open for discussion
+# Introduction
+## Overview
 
-- Discuss which fields are optional and which are mandatory (sample and instrumentation info?)
-- Discuss general layout: which groups (i.e. "folder") to create inside the file
-- Discuss naming conventions (use short or long names?)
+This document contains the specifications for the HDF5-Ph-Data format. This format allows saving single-molecule spectroscopy experiments when there is at least a stream of photon timestamps. It has been envisioned as a standard container format for a broad range of experiments involving confocal microcopy. Notable examples are confocal smFRET experiments (with or without laser alternation) either with a single or with multiple excitation spots. It can store ns-ALEX or FCS measurements.
+
+## What problems we try to solve?
+
+- Assure the long term persistence of the data
+- Space and speed efficient format for daily use
+- Ease sharing of datasets and interoperability between analysis programs
+
+## Features of HDF5
+
+- Open-standard and wide-spread used format with opensource implementations (HDF5)
+- Efficient: the HDF5 format is a binary format that allows compression and is fast to read and write
+- Flexible: data arrays can be stored in "groups" (hierarchical format). Metadata can be attached to each
+ data entry (attributes). No limit in data size. Support for a variety of numeric and non-numeric data types.
+
+## HDF5-Ph-Data: Design principles
+
+The main design principles we follow are
+
+- Simplicity
+- Flexibility
+- Compatibility
+
+We aim at defining a format that is "small", easy to implement, efficient and expandable while maintaining compatibility. 
+
+To achieve "simplicity" we only require the general file layout and the presence of a few attributes and parameters. The remaining (small set of) fields here defined will be present only when they will be needed by a particular measurement.
+
+We retain flexibility by allowing the user to save any arbitrary data outside the specs of this document. To assure that a future version of this format will not clash with some user-defined fields, we require that all the user-defined field be contained in groups named `user`.
+
+# HDF5-Ph-Data format definition
 
 ## Metadata
 
-An attribute of the root node must include a string with the name of the format (i.e. 'HDF5-smFRET' or something more descriptive) and a version of the format to preserve backward and forward compatibility.
+The root node need to include the following attributes:
+
+ -   format_name = 'HDF5-Ph-Data',
+ -   format_title = 'HDF5-based format for timeseries of photon data.',
+ -   format_version = '0.2'
 
 ##Data fields
 
@@ -152,4 +184,3 @@ Optional fields (they may not exist):
 ### Additional fields
 
 Any additional user-defined fields should be allowed. To make sure we can in the future use new names without conflicting with user-defined fields all the custom data should be contained in a specific group, named for example `user_data`.
-
