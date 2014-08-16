@@ -31,7 +31,7 @@ The main design principles we follow are
 
 We aim at defining a format that is "small", easy to implement, efficient and expandable while maintaining compatibility. 
 
-To achieve "simplicity" we only require the general file layout and the presence of a few attributes and parameters. The remaining (small set of) fields here defined will be present only when they will be needed by a particular measurement.
+To achieve "simplicity" we only require the general file layout and the presence of a few basic attributes and parameters. The remaining (small set of) fields here defined will be present only when they will be needed by a particular measurement.
 
 We retain flexibility by allowing the user to save any arbitrary data outside the specs of this document. To assure that a future version of this format will not clash with some user-defined fields, we require that all the user-defined field be contained in groups named `user`.
 
@@ -42,12 +42,14 @@ We retain flexibility by allowing the user to save any arbitrary data outside th
 The root node need to include the following attributes:
 
  -   format_name = 'HDF5-Ph-Data',
- -   format_title = 'HDF5-based format for timeseries of photon data.',
+ -   format_title = 'HDF5-based format for time-series of photon data.',
  -   format_version = '0.2'
 
 ##Data fields
 
-### Required fields in '/':
+### Required parameters:
+
+In the root group:
 
 - **`timestamps_unit`**: (float) time in seconds of 1-unit increment in timestamps. Normally, timestamps are integers and the unit increment is determined by the acquisition electronics. However, timestamps can also be floats and express the time in seconds. In this case `timestamps_unit` will set to 1.
 - **`number_confocal_spots`**: (integer) Normally it is 1 for single-spot measurements. In multi-spot measurements contains the number of excitation spots.
@@ -56,22 +58,26 @@ The root node need to include the following attributes:
 
 > **OPEN QUESTION**: How to handle the case of 2 laser excitation and only 1 laser alternation?
 
-### Required fields in '/' when `ALEX`
+### Required parameters when `ALEX`
+
+In the root group:
 
 - **`alternation_period`** (integer or float): the duration of the excitation alternation using the same units as the timestamps. The alternation period in seconds is obtained by multiplying `alternation_period` by `timestamps_unit`. This field is present only for ALEX data.
 
-### Required fields in '/' when `lifetime`
+### Required parameters when `lifetime`
+
+In the root group:
 
 - **`nanotimes_unit`**: (float) time in seconds of the TCSPC bin. Note that, as opposed to timestamps, nanotimes are required to be integers (the raw values provided by the TCSPC board).
 
 
 ### Basic layout for "photon-data"
 
-The *"photon-data"* is any piece of information specific of a photon. For example a timestamp, detector number or polarization are all *photon-data*.
+The *"photon-data"* is any "per-photon" piece of information. For example, timestamps or detector numbers are *photon-data*.
 
-All the *photon-data* is contained in a group named `/photon_data`. This group contains different arrays, one for each type of data. All the arrays in this group have the same length (or in general the same number of rows) equal to the number of photons in a measurement.
+All the *photon-data* is contained in a group named `/photon_data`. This group contains different arrays, one for each type of data. All the arrays in this group have the same length (or, in general, the same number of rows) equal to the number of photons in a measurement.
 
-The arrays in this folder can only have a pre-defined set of names (corresponding to specific photon quantities). Any other photon-data that is not defined here can be saved as an array inside the `user` group (specifically '/photon_data/user/'). This requirement is needed to assure forward-compatibility of user-defined fields with future versions of this format.
+The arrays in this folder can only have a pre-defined set of names (corresponding to specific quantities here defined). Any other photon-data that is not defined here can be saved as an array inside the `user` group (specifically '/photon_data/user/'). This requirement is needed to assure forward-compatibility of user-defined fields with future versions of this format.
 
 #### Required Photon-data arrays
 
@@ -79,12 +85,12 @@ Timestamps and corresponding detectors:
 
 - **`timestamps`**: (array int or float) contains **all** the recorded timestamps
 
-#### Optional Photon-data arrays
+#### Optional photon-data arrays
 
 - **`detectors`**: (array of integers) contains the detector number for each timestamp in `timestamps`. Each physical detector (for example donor and acceptor channels) needs to have a 
 unique label (a positive integer including zero). For example, measurements of smFRET and polarization anisotropy with a single donor-acceptor pair have 4 detectors, and it needs 4 different labels.
 
-> **NOTE:** the `detectors` array is optional **if and only if** there is a single detector or one detector per spot.
+> **NOTE:** the `detectors` array is optional **if and only if** there is only a single detector or only one detector per spot.
 
 - **`nanotime`** (array of int) contains the TCSPC nanotimes. This array is only required if `/lifetime` is True.
 
