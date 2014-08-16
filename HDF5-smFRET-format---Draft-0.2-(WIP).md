@@ -113,7 +113,7 @@ Additional specs can be saved in `detectors_specs/user/`.
 
 > **NOTE 1:** If only a single spectral channels is acquired the detector(s) can be put in either `detectors_donor` or `detectors_acceptor` but not in both. These arrays may be omitted when not relevant.
 
-> **NOTE 2:** If no polarization information is acquired these fields should be empty, or they can be omitted.
+> **NOTE 2:** If no polarization selection is performed in the detection path the polarization fields should be omitted. If only one polarization is acquired the detector number should go either in `polariz_paral` or `polariz_perp`, but not in both.
 
 #### Nanotime "specs"
 
@@ -138,55 +138,33 @@ Optionally, if data comes from simulations it can contain the following specs:
 
 Additional specs can be saved in `nanotime_specs/user/`.
 
-### Timestamps and detector: multi-spot layout (TO BE UPDATED)
+### Multi-spot layout for "photon-data"
 
-In multi-spot measurements the basic layout can be used. However to reduce RAM requirements and speed-up the reading time it is convenient to store timestamps in different arrays, one for each spot.
+Multi-spot measurements can be saved using the "basic layout" described in previous section. In this case the `timestamps` array contains all the timestamps from all the channels and the `detectors` allows to discriminate between the pixels in the detector array. In case of smFRET measurements the `detectors_specs` `donor` and `acceptor` contains an ordered list of detector numbers, whose length is the number of spots.
 
-In this case we have a **group** `/timestamps` that contains a series of arrays:
+However reading multi-spot data from a basic layout is inefficient because to extract the photon-data of each single channels all the `timestamps` and `detectors` must be read. For this reason for multi-spot data we define an additional layout called "multi-spot layout".
 
-- `ts_0`, `ts_1`, ... `ts_N` (where *N* is the number of spots)
+The "multi-spot layout" is identical to the basic layout for single-spot data. The only difference is that instead of having a single group `/photon_data` we have *N* groups `/photon_data_0` .. `/photon_data_N` one for each spot. Each group has a suffix indicating the spot number (starting from 0).
 
-Each array contains all the timestamps (donor + acceptor) for the given spot. 
+### Sample section
 
-The information about acquisition channel (i.e. donor or acceptor) for each timestamp is stored in a boolean mask for the acceptor channel (a timestamp is from the acceptor channel if the boolean is `True`). These boolean masks are a series of arrays in the group `/acceptor_mask`:
+The HDF5-Ph-Data defines an optional "sample" section where information about the measured sample can be stored. This data is stored in the group `/sample_specs`.
 
-- `A_mask_0`, `A_mask_1`, ... `A_mask_N` (where *N* is the number of spots)
+Within `/sample_specs` the following fields are defined:
 
-Like for the `/timestamps` group there is one array per excitation spot. Each array in `/acceptor_mask` is the boolean mask for the corresponding array in `/timestamps` (for `A_mask_0` -> `ts_0`, etc...).
+- **`num_dyes`**: (int) number of different dyes present in the samples. For a standard single-pair FRET measurement the value is 2. For donor-only or acceptor-only measurements the value should be 1. 
+- **`dye_names`** (list of string) list of dye names (for example: `['ATTO550', 'ATTO647N']`).
+- **`buffer_name`** (string) free-form description of the sample buffer. For example `'TE50 + 1mM of TROLOX'`.
+- **`sample_name`** (string) free-form description of the sample. For example `'40-bp dsDNA, D-A distance: 7-bp'`.
 
-When using the "multi-spot layout" (that can be used in principle also for single-spot data) the following fields specific of the "basic layout" should not be present:
+### Measurement setup section
 
-- **`timestamps_t`**
-- **`detectors_t`**
-- **`detectors_donor`**
-- **`detectors_acceptor`**
-- **`detectors_parallel_polarization`** 
-- **`detectors_perpendicular_polarization`**
+The optional group **`/setup_specs`** contains fields describing the measurement setup:
 
+- **`excitation_wavelengths`:** (array of floats) array of all the excitation wavelengths in S.I. units (meters).
 
-### Sample fields
+- **`excitation_powers`** (array of float) array of excitation powers (in the same order as `excitation_wavelengths`). The powers are expressed in S.I. units (Watts).
 
-The group **`/sample_parameters`** contains the following fields describing the sample:
+### User Data
 
-- **`number_of_dyes`**: (int) number of different dyes present in the samples. For a standard single-pair FRET measurement the value is 2. For donor-only or acceptor-only measurements the value should be 1. Values larger than 2 are allowed but not currently covered in this document.
-- **`donor_dye`** (string) name of the donor dye, or empty string if no donor dye is present.
-- **`acceptor_dye`** (string) name of the acceptor dye, or empty string if no acceptor dye is present.
-- **`buffer`** (string) free-form description of the sample buffer. For example 'TE50 + 1mM of TROLOX'.
-
-### Measurement setup fields
-
-The group **`/setup_parameters`** contains the following fields describing the measurement setup:
-
-- **`excitation_wavelength_donor`:** (float) excitation wavelength in S.I. units (meters) for the donor dye.
-- **`excitation_wavelength_acceptor`:** (float) excitation wavelength in S.I. units (meters) for the acceptor dye.
-
-Optional fields (they may not exist):
-
-- **`excitation_power_donor`** (float) excitation power in S.I. units (W) for the donor dye.
-- **`excitation_power_acceptor`** (float) excitation power in S.I. units (W) for the acceptor dye.
-
-- **`detector_type`** (table): first column is the integer containing with the detector label. The second column is a 128-char string with detector name. For example 'MPD red-enhanced gen. 1'.
-
-### Additional fields
-
-Any additional user-defined fields should be allowed. To make sure we can in the future use new names without conflicting with user-defined fields all the custom data should be contained in a specific group, named for example `user_data`.
+Unlimited user-defined fields are allowed. To make sure that future versions of this format will not use any user-defined field names, all the custom data should be contained in a group named `user`. A `user` group can be placed anywhere in the HDF5 hierachy and should be place wherever it is more logical for the kind of data stored. Just as an example, user-data can be stored in `'/user'`, `'/photon_data/user'`, `'/photon_data/nanotimes_specs/user'`, `'/setup_specs/user'`.
