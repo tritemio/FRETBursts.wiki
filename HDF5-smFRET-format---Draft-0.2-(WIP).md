@@ -60,7 +60,7 @@ In the root group:
 
 ### us-ALEX parameters
 
-The following parameters are mandatory for us-ALEX data. In the root group:
+The following parameters are mandatory for us-ALEX data (`ALEX == True`). In the root group:
 
 - **`alternation_period`** (integer or float): the duration of the excitation alternation using the same units as the timestamps. The alternation period in seconds is obtained by multiplying `alternation_period` by `timestamps_unit`. This field is present only for ALEX data.
 
@@ -74,10 +74,9 @@ The following parameters are optional for us-ALEX data. In the root group:
 > - `A > donor_alex_on[0] and A < donor_alex_on[1]` when `donor_alex_on[0] < donor_alex_on[1]` (*internal range*) 
 > - `A > donor_alex_on[0] or A < donor_alex_on[1]` when `donor_alex_on[0] > donor_alex_on[1]` (*external range*).
 
+### Lifetime parameters
 
-### Required parameters when `lifetime`
-
-In the root group:
+The following parameters are mandatory for for data containing lifetime information (`lifetime == True`), for example in ns-ALEX data. In the root group:
 
 - **`nanotimes_unit`**: (float) time in seconds of the TCSPC bin. Note that, as opposed to timestamps, nanotimes are required to be integers (the raw values provided by the TCSPC board).
 
