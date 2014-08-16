@@ -62,7 +62,7 @@ In the root group:
 
 The following parameters are mandatory for us-ALEX data (`ALEX == True`). In the root group:
 
-- **`alternation_period`** (integer or float): the duration of the excitation alternation using the same units as the timestamps. The alternation period in seconds is obtained by multiplying `alternation_period` by `timestamps_unit`. This field is present only for ALEX data.
+- **`alex_period`** (integer or float): the duration of the excitation alternation using the same units as the timestamps. The alternation period in seconds is obtained by multiplying `alternation_period` by `timestamps_unit`. This field is present only for ALEX data.
 
 The following parameters are optional for us-ALEX data. In the root group:
 
