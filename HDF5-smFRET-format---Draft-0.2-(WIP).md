@@ -66,13 +66,13 @@ The following parameters are mandatory for us-ALEX data (`ALEX == True`). In the
 
 The following parameters are optional for us-ALEX data. In the root group:
 
-- **`alex_donor_period`**: (2-elements array, ints): The start and stop values identifying the donor emission period. Used only in us-ALEX measurements.
-- **`alex_acceptor_period`**: (2-elements array, ints): The start and stop values identifying the acceptor emission period. Used only in us-ALEX measurements.
+- **`alex_period_donor`**: (2-elements array, ints): The start and stop values identifying the donor emission period. Used only in us-ALEX measurements.
+- **`alex_period_acceptor`**: (2-elements array, ints): The start and stop values identifying the acceptor emission period. Used only in us-ALEX measurements.
 
-> **NOTE:** The fields `donor_alex_on` and `acceptor_alex_on` allow to obtain selections of photons detected during donor or acceptor excitation. As an example let define the array `A` = "`timestamps` MODULO `alternation_period`" and call the values in `donor_alex_on` and `acceptor_alex_on` (`start`, `stop`). A selection of photon emitted during the donor (acceptor) period is obtained by applying one of these two conditions: 
+> **NOTE:** The fields `alex_period_donor` and `alex_period_acceptor` allow to obtain selections of photons detected during donor or acceptor excitation. As an example let define the array `A` = "`timestamps` MODULO `alternation_period`" and call the values in `alex_period_donor` and `alex_period_acceptor` (`start`, `stop`). A selection of photon emitted during the donor (acceptor) period is obtained by applying one of these two conditions: 
 >
-> - `A > donor_alex_on[0] and A < donor_alex_on[1]` when `donor_alex_on[0] < donor_alex_on[1]` (*internal range*) 
-> - `A > donor_alex_on[0] or A < donor_alex_on[1]` when `donor_alex_on[0] > donor_alex_on[1]` (*external range*).
+> - `(A > start) and (A < stop)` when `start < stop` (*internal range*) 
+> - `(A > start) or  (A < stop)` when `start > stop` (*external range*).
 
 ### Lifetime parameters
 
