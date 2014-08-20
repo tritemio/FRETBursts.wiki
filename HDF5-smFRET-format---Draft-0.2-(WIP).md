@@ -37,14 +37,6 @@ We retain flexibility by allowing the user to save any arbitrary data outside th
 
 # HDF5-Ph-Data format definition
 
-## Metadata
-
-The root node need to include the following attributes:
-
- -   format_name = 'HDF5-Ph-Data',
- -   format_title = 'HDF5-based format for time-series of photon data.',
- -   format_version = '0.2'
-
 ##Data fields
 
 ### Required parameters:
@@ -182,3 +174,52 @@ The optional group **`/setup_specs`** contains fields describing the measurement
 ### User Data
 
 Unlimited user-defined fields are allowed. To make sure that future versions of this format will not use any user-defined field names, all the custom data should be contained in a group named `user`. A `user` group can be placed anywhere in the HDF5 hierachy and should be place wherever it is more logical for the kind of data stored. Just as an example, user-data can be stored in `'/user'`, `'/photon_data/user'`, `'/photon_data/nanotimes_specs/user'`, `'/setup_specs/user'`.
+
+## Metadata
+
+The root node needs to include the following attributes:
+
+ -   `format_name = 'HDF5-Ph-Data'`
+ -   `format_title = 'HDF5-based format for time-series of photon data.'`
+ -   `format_version = '0.2'`
+
+Each group or array needs to have a description attribute named `TITLE` (following the same convention as *[pytables](http://pytables.github.io/usersguide/file_format.html)*).
+
+Here we list the description attribute for each defined field (using python dictionary syntax):
+
+    fields_meta = dict(
+        # Global data
+        timestamps_unit = 'Time in seconds of 1-unit increment in timestamps.',
+        num_spots = 'Number of excitation or detection spots',
+        alex = 'If True the file contains ALternated EXcitation data.',
+        lifetime = 'If True the data contains nanotimes from TCSPC hardware',
+        alex_period = ('The duration of the excitation alternation using '
+                       'the same units as the timestamps.'),
+        alex_period_donor = ('Start and stop values identifying the donor '
+                             'emission period of us-ALEX measurements'),
+        alex_period_acceptor = ('Start and stop values identifying the acceptor '
+                                'emission period of us-ALEX measurements'),
+        nanotimes_unit = 'TCSPC time bin duration in seconds.',
+    
+        # Photon-data
+        photon_data = ('Group containing arrays of photon-data (one element per '
+                       'photon)'),
+        timestamps = 'Array of photon timestamps',
+        detectors = 'Array of detector numbers for each timestamp',
+        nanotimes = 'TCSPC photon arrival time (nanotimes)',
+        particles = 'Particle label (integer) for each timestamp.',
+    
+        detectors_specs = 'Group for detector-specific data.',
+        donor = 'Detectors for the donor spectral range',
+        acceptor = 'Detectors for the acceptor spectral range',
+        polariz_paral = 'Detectors for polarization parallel to excitation',
+        polariz_perp = 'Detectors for polarization perpendicular to excitation',
+    
+        nanotimes_specs =  'Group for nanotime-specific data.',
+        tcspc_bin = 'TCSPC time bin duration in seconds.',
+        tcspc_nbins = 'Number of TCSPC bins.',
+        tcspc_range = 'TCSPC full-scale range in seconds.',
+    )
+
+Additional attributes are allowed for any node but they should not overwrite standard
+[pytables attributes](http://pytables.github.io/usersguide/file_format.html).
