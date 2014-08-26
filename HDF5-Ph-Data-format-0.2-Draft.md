@@ -1,7 +1,9 @@
 This documents describes the version "0.2-Draft" of the [HDF5-Ph-Data file format](http://fretbursts.readthedocs.org/en/latest/HDF5_format.html).
 
-> **NOTE:** This specification still a work-in-progress. 
->Comments and suggestions are encouraged from all the interested parties.
+> For a brief introduction what the HDF5 format is and why it is important for 
+single-molecule data see [Why an HDF5-based smFRET file format](http://fretbursts.readthedocs.org/HDF5_format.html).
+
+**NOTE:** This specification still a draft. Comments and suggestions are encouraged.
 
 # Introduction
 ## Overview
