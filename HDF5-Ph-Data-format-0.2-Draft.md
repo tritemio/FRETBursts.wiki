@@ -108,7 +108,7 @@ Arrays in the `photon_data` group can have additional associated information tha
 
 #### Detectors "specs"
 
-If there is data about which detectors is donor/acceptor and/or parallel/perpendicular polarization, we then the following arrays must be used:
+If there is data about which detectors is donor/acceptor and/or parallel/perpendicular polarization, then the following arrays must be used:
 
 This fields are defined inside `detectors_specs`:
 
