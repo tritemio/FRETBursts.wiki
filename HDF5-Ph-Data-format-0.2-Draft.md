@@ -129,7 +129,7 @@ When the `nanotimes` array is present it is required to provide also the followi
 
 - **`tcspc_bin`**: (float) TCSPC bin-size in seconds. The same as `/nanotime_unit`.
 - **`tcspc_nbins`**: (int) TCSPC number of bins.
-- **`tcspc_range`**: (float) Full-scale range of the TCSPC hardware.
+- **`tcspc_range`**: (float) Full-scale range of the TCSPC hardware in seconds.
 
 > **QUESTION 1** Should we keep both `tcspc_bin` and `/nanotime_unit` even though they contain the same number?
 
