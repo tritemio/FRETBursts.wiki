@@ -70,13 +70,6 @@ The following parameters are optional for us-ALEX data. In the root group:
 > - `(A > start) and (A < stop)` when `start < stop` (*internal range*) 
 > - `(A > start) or  (A < stop)` when `start > stop` (*external range*).
 
-### Lifetime parameters
-
-The following parameters are mandatory for for data containing lifetime information (`lifetime == True`), for example in ns-ALEX data. In the root group:
-
-- **`nanotimes_unit`**: (float) time in seconds of the TCSPC bin. Note that, as opposed to timestamps, nanotimes are required to be integers (the raw values provided by the TCSPC board).
-
-
 ### Basic layout for "photon-data"
 
 The *"photon-data"* is any "per-photon" piece of information. For example, timestamps or detector numbers are *photon-data*.
@@ -131,11 +124,7 @@ When the `nanotimes` array is present it is required to provide also the followi
 - **`tcspc_nbins`**: (int) TCSPC number of bins.
 - **`tcspc_range`**: (float) Full-scale range of the TCSPC hardware in seconds.
 
-> **QUESTION 1** Should we keep both `tcspc_bin` and `/nanotimes_unit` even though they contain the same number?
-
-> **QUESTION 2** In principle `tcspc_range` is `tcspc_bin*tcspc_nbins`. It is redundant?
-
-> **TENTATIVE ANSWER**: In both cases we are talking of a single float. It may be just more convenient to have this minimal redundancy that will ease reading the data.
+> **NOTE** In principle `tcspc_range` is `tcspc_bin*tcspc_nbins`. It is more convenient to have this minimal redundancy that will ease reading the data.
 
 Optionally, if data comes from simulations it can contain the following specs:
 
