@@ -128,10 +128,10 @@ When the `nanotimes` array is present it is required to provide also the followi
 
 Optionally, if data comes from simulations it can contain the following specs:
 
-- **`tau_accept_only`**: (float) Intrinsic Acceptor lifetime in seconds.
-- **`tau_donor_only`**: (float) Intrinsic Donor lifetime.
-- **`tau_fret_donor`**: (float) Donor lifetime in presence of Acceptor.
-- **`tau_fret_trans`**: (float) FRET energy transfer lifetime. Inverse of the rate of D*A -> DA*.
+- **`tau_accept_only`**: (float) Intrinsic Acceptor lifetime (seconds).
+- **`tau_donor_only`**: (float) Intrinsic Donor lifetime (seconds).
+- **`tau_fret_donor`**: (float) Donor lifetime in presence of Acceptor (seconds).
+- **`tau_fret_trans`**: (float) FRET energy transfer lifetime (seconds). Inverse of the rate of D*A -> DA*.
 
 Additional specs can be saved in `nanotimes_specs/user/`.
 
