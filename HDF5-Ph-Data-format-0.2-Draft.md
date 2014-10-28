@@ -54,18 +54,24 @@ In the root group:
 >
 > **ANSWER:** By defining a range for the acceptor excitation period (`alex_period_acceptor`) that selects all the photons (i.e. `(0, alex_period)`). 
 
-### us-ALEX parameters
+### ALEX parameters
 
-The following parameters are mandatory for us-ALEX data (`ALEX == True`). In the root group:
+These parameters apply both to μs-ALEX and ns-ALEX data.
 
-- **`alex_period`** (integer or float): the duration of the excitation alternation using the same units as the timestamps. The alternation period in seconds is obtained by multiplying `alex_period` by `timestamps_unit`. This field is present only for ALEX data.
+**Mandatory** for ALEX data (`ALEX == True`), in the root group:
 
-The following parameters are optional for us-ALEX data. In the root group:
+- **`alex_period`** (integer or float): the duration of one excitation alternation period. In μs-ALEX it is expressed in timestamp units, so that `alex_period * timestamps_unit` is the alternation period in seconds. In ns-ALEX data (`lifetime == True`), `alex_period` is expressed in TCSPC bin units, so that the period in seconds is `alex_period * tcspc_bin`. 
 
-- **`alex_period_donor`**: (2-elements array, ints): The start and stop values identifying the donor emission period. Same units as `timestamps`. Used only in us-ALEX measurements.
-- **`alex_period_acceptor`**: (2-elements array, ints): The start and stop values identifying the acceptor emission period. Same units as `timestamps`. Used only in us-ALEX measurements.
+**Optional** for ALEX data, in the root group:
 
-> **NOTE:** The fields `alex_period_donor` and `alex_period_acceptor` allow to obtain selections of photons detected during donor or acceptor excitation. As an example let define the array `A` = "`timestamps` MODULO `alex_period`" and call the values in `alex_period_donor` and `alex_period_acceptor` (`start`, `stop`). A selection of photon emitted during the donor (acceptor) period is obtained by applying one of these two conditions: 
+- **`alex_period_donor`**: ("even-number"-elements array, ints): The start and stop values identifying the donor emission period.
+- **`alex_period_acceptor`**: ("even-number"-elements array, ints): The start and stop values identifying the acceptor emission period. 
+
+> **NOTE:** In μs-ALEX, `alex_period_donor` and `alex_period_acceptor` need to be 2-element arrays. In ns-ALEX they are even-number-of-elements arrays with as many start-stop pairs as the number of excitation periods in the TCSPC range. In both cases, they have same units as `alex_period`.
+
+#### Note for μs-ALEX
+
+> The fields `alex_period_donor` and `alex_period_acceptor` allow to obtain selections of photons detected during donor or acceptor excitation. As an example let define the array `A` = "`timestamps` MODULO `alex_period`" and call the values in `alex_period_donor` and `alex_period_acceptor` (`start`, `stop`). A selection of photon emitted during the donor (acceptor) period is obtained by applying one of these two conditions: 
 >
 > - `(A > start) and (A < stop)` when `start < stop` (*internal range*) 
 > - `(A > start) or  (A < stop)` when `start > stop` (*external range*).
@@ -187,9 +193,9 @@ Here we list the description attribute for each defined field (using python dict
         alex_period = ('The duration of the excitation alternation using '
                        'the same units as the timestamps.'),
         alex_period_donor = ('Start and stop values identifying the donor '
-                             'emission period of us-ALEX measurements'),
+                             'emission period of μs-ALEX measurements'),
         alex_period_acceptor = ('Start and stop values identifying the acceptor '
-                                'emission period of us-ALEX measurements'),
+                                'emission period of μs-ALEX measurements'),
         # Photon-data
         photon_data = ('Group containing arrays of photon-data (one element per '
                        'photon)'),
