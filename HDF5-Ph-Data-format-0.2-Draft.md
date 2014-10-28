@@ -193,9 +193,9 @@ Here we list the description attribute for each defined field (using python dict
         alex_period = ('The duration of the excitation alternation using '
                        'the same units as the timestamps.'),
         alex_period_donor = ('Start and stop values identifying the donor '
-                             'emission period of μs-ALEX measurements'),
+                             'emission period of us-ALEX measurements'),
         alex_period_acceptor = ('Start and stop values identifying the acceptor '
-                                'emission period of μs-ALEX measurements'),
+                                'emission period of us-ALEX measurements'),
         # Photon-data
         photon_data = ('Group containing arrays of photon-data (one element per '
                        'photon)'),
@@ -214,6 +214,11 @@ Here we list the description attribute for each defined field (using python dict
         tcspc_bin = 'TCSPC time bin duration in seconds (nanotimes unit).',
         tcspc_nbins = 'Number of TCSPC bins.',
         tcspc_range = 'TCSPC full-scale range in seconds.',
+        tau_accept_only = 'Intrinsic Acceptor lifetime (seconds).',
+        tau_donor_only = 'Intrinsic Donor lifetime (seconds).',
+        tau_fret_donor = 'Donor lifetime in presence of Acceptor (seconds).',
+        tau_fret_trans = ('FRET energy transfer lifetime (seconds). Inverse of '
+                          'the rate of D*A -> DA*.'),
     )
 
 Additional attributes are allowed for any node but they should not overwrite standard
