@@ -93,7 +93,7 @@ Timestamps and corresponding detectors:
 #### Optional photon-data arrays
 
 - **`detectors`**: (array of integers) contains the detector number for each timestamp in `timestamps`. Each physical detector (for example donor and acceptor channels) needs to have a 
-unique label (a positive integer including zero). For example, measurements of smFRET and polarization anisotropy with a single donor-acceptor pair have 4 detectors, and it needs 4 different labels.
+unique label (a positive integer including zero). For example, measurements of smFRET and polarization anisotropy with a single donor-acceptor pair have 4 detectors, and need 4 different labels.
 
 > **NOTE:** the `detectors` array is optional **if and only if** there is only a single detector or only one detector per spot.
 
