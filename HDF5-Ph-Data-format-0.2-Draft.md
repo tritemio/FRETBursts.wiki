@@ -10,7 +10,7 @@ single-molecule data see [Why an HDF5-based smFRET file format](http://fretburst
 
 This document contains the specifications for the HDF5-Ph-Data format. This format allows saving single-molecule spectroscopy experiments when there is at least a stream of photon timestamps. It has been envisioned as a standard container format for a broad range of experiments involving confocal microcopy. Notable examples are confocal smFRET experiments (with or without laser alternation) either with a single or with multiple excitation spots. It can also store ns-ALEX or FCS measurements.
 
-## What problems we try to solve?
+## What problems are we trying to solve?
 
 - Assuring long term persistence of the data
 - A space and speed efficient format for daily use
