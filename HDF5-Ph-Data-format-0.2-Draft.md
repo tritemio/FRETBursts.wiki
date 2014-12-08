@@ -65,13 +65,16 @@ For μs-ALEX data, it is expressed in timestamp units, such that `alex_period * 
 For ns-ALEX data (`lifetime == True`), `alex_period` is expressed in TCSPC bin units, such that the alternation period in seconds is `alex_period * tcspc_bin`. 
 
 > **OPEN QUESTION**: Why integer OR float and not just float?
+> 
+> **ANSWER**: The laser alternation is normally synchronized with the timestamping 
+> clock so this results in an integer number of timestamp units for alternation period. 
+> By supporting both float and integers we do not force a conversion to float, neither 
+> require an integer casting in case this number would be a float.
 
 **Optional** for ALEX data:
 
-- **`alex_period_donor`**: (array with an even-number of elements, ints): The start and stop values identifying the donor emission period.
-- **`alex_period_acceptor`**: (array with an even-number of elements, ints): The start and stop values identifying the acceptor emission period. 
-
-> **QUESTION: What's the difference between integer and ints?
+- **`alex_period_donor`**: (array with an even-number of elements, integers): The start and stop values identifying the donor emission period.
+- **`alex_period_acceptor`**: (array with an even-number of elements, integers): The start and stop values identifying the acceptor emission period. 
 
 > **NOTE:** For μs-ALEX, `alex_period_donor` and `alex_period_acceptor` are both 2-element arrays.
 > For ns-ALEX, they are arrays array with an even-number of elements, comprising as many start-stop pairs as the number of excitation periods in the TAC/TDC range.
