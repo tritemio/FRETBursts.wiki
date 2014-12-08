@@ -41,9 +41,9 @@ We retain flexibility by allowing the user to save any arbitrary data outside th
 
 ## 2.1 Data fields
 
-### 2.1.1 Required parameters:
+There are mandatory and non mandatory parameters in the root group, as discussed in the next two sections.
 
-In the root group:
+### 2.1.1 Mandatory parameters:
 
 - **`timestamps_unit`**: (float) time in seconds of 1-unit increment in timestamps. Normally, timestamps are integers and the unit increment is determined by the acquisition electronics. However, timestamps can also be floats and express the time in seconds. In this case `timestamps_unit` will set to 1.
 - **`num_spots`**: (integer) Normally it is 1 for single-spot measurements. In multi-spot measurements contains the number of excitation or detection spots.
@@ -54,27 +54,38 @@ In the root group:
 >
 > **ANSWER:** By defining a range for the acceptor excitation period (`alex_period_acceptor`) that selects all the photons (i.e. `(0, alex_period)`). 
 
-### 2.1.2 ALEX parameters
+### 2.1.2 Non mandatory parameters
 
-These parameters apply both to μs-ALEX and ns-ALEX data.
+Currently, non mandatory parameters include information necessary to interpret data acquired with alternating laser excitation (ALEX), whether μs-ALEX or ns-ALEX (aka PIE, or pulsed-interleaved excitation). Some of those parameters are mandatory, some other are optional.
 
-**Mandatory** for ALEX data (`ALEX == True`), in the root group:
+**Mandatory** for ALEX data (`ALEX == True`):
 
-- **`alex_period`** (integer or float): the duration of one excitation alternation period. In μs-ALEX it is expressed in timestamp units, so that `alex_period * timestamps_unit` is the alternation period in seconds. In ns-ALEX data (`lifetime == True`), `alex_period` is expressed in TCSPC bin units, so that the period in seconds is `alex_period * tcspc_bin`. 
+- **`alex_period`** (integer or float): the duration of one excitation alternation period.
+For μs-ALEX data, it is expressed in timestamp units, such that `alex_period * timestamps_unit` is the alternation period in seconds.
+For ns-ALEX data (`lifetime == True`), `alex_period` is expressed in TCSPC bin units, such that the alternation period in seconds is `alex_period * tcspc_bin`. 
 
-**Optional** for ALEX data, in the root group:
+> **OPEN QUESTION**: Why integer OR float and not just float?
 
-- **`alex_period_donor`**: ("even-number"-elements array, ints): The start and stop values identifying the donor emission period.
-- **`alex_period_acceptor`**: ("even-number"-elements array, ints): The start and stop values identifying the acceptor emission period. 
+**Optional** for ALEX data:
 
-> **NOTE:** In μs-ALEX, `alex_period_donor` and `alex_period_acceptor` need to be 2-element arrays. In ns-ALEX they are even-number-of-elements arrays with as many start-stop pairs as the number of excitation periods in the TCSPC range. In both cases, they have same units as `alex_period`.
+- **`alex_period_donor`**: (array with an even-number of elements, ints): The start and stop values identifying the donor emission period.
+- **`alex_period_acceptor`**: (array with an even-number of elements, ints): The start and stop values identifying the acceptor emission period. 
+
+> **QUESTION: What's the difference between integer and ints?
+
+> **NOTE:** For μs-ALEX, `alex_period_donor` and `alex_period_acceptor` are both 2-element arrays.
+> For ns-ALEX, they are arrays array with an even-number of elements, comprising as many start-stop pairs as the number of excitation periods in the TAC/TDC range.
+> In both cases, they have the same unit as `alex_period`.
 
 #### Note for μs-ALEX
 
-> The fields `alex_period_donor` and `alex_period_acceptor` allow to obtain selections of photons detected during donor or acceptor excitation. As an example let define the array `A` = "`timestamps` MODULO `alex_period`" and call the values in `alex_period_donor` and `alex_period_acceptor` (`start`, `stop`). A selection of photon emitted during the donor (acceptor) period is obtained by applying one of these two conditions: 
+> The fields `alex_period_donor` and `alex_period_acceptor` allow defining photons detected during donor or acceptor excitation.
+> As an example, let's define array `A` = "`timestamps` MODULO `alex_period`" as the array of timestamps modulo the ALEX alternation period. Photons emitted during the donor period (respectively acceptor period) are obtained by applying one of these two conditions: 
 >
 > - `(A > start) and (A < stop)` when `start < stop` (*internal range*) 
 > - `(A > start) or  (A < stop)` when `start > stop` (*external range*).
+>
+> SUGGESTION: this requires a schematic to explain what is meant by internal and external range.
 
 ### 2.1.3 Basic layout for "photon-data"
 
