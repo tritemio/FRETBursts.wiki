@@ -5,25 +5,25 @@ single-molecule data see [Why an HDF5-based smFRET file format](http://fretburst
 
 **NOTE:** This specification is still a draft. Comments and suggestions (including typos fixes) are encouraged.
 
-# Introduction
-## Overview
+# 1. Introduction
+## 1.1 Overview
 
 This document contains the specifications for the HDF5-Ph-Data format. This format allows saving single-molecule spectroscopy experiments when there is at least a stream of photon timestamps. It has been envisioned as a standard container format for a broad range of experiments involving confocal microcopy. Notable examples are confocal smFRET experiments (with or without laser alternation) either with a single or with multiple excitation spots. It can also store ns-ALEX or FCS measurements.
 
-## What problems are we trying to solve?
+## 1.2 What problems are we trying to solve?
 
 - Assuring long term persistence of the data
 - A space and speed efficient format for daily use
 - Easing dataset sharing and interoperability between analysis programs
 
-## Features of HDF5
+## 1.3 Features of HDF5
 
 - Open, standard and wide-spread used format with opensource implementations (HDF5)
 - Efficient: the HDF5 format is a binary format that allows compression and is fast to read and write
 - Flexible: data arrays can be stored in "groups" (hierarchical format). Metadata can be attached 
 to each data entry (attributes). No limit in data size. Support for a variety of numeric and non-numeric data types.
 
-## HDF5-Ph-Data: Design principles
+## 1.4 HDF5-Ph-Data: Design principles
 
 The main design principles we follow are
 
@@ -37,11 +37,11 @@ To achieve "simplicity" we only require the general file layout and the presence
 
 We retain flexibility by allowing the user to save any arbitrary data outside the specs of this document. To assure that a future version of this format will not clash with some user-defined fields, we require that all the user-defined field be contained in groups named `user`.
 
-# HDF5-Ph-Data format definition
+# 2. HDF5-Ph-Data format definition
 
-##Data fields
+## 2.1 Data fields
 
-### Required parameters:
+### 2.1.1 Required parameters:
 
 In the root group:
 
@@ -54,7 +54,7 @@ In the root group:
 >
 > **ANSWER:** By defining a range for the acceptor excitation period (`alex_period_acceptor`) that selects all the photons (i.e. `(0, alex_period)`). 
 
-### ALEX parameters
+### 2.1.2 ALEX parameters
 
 These parameters apply both to μs-ALEX and ns-ALEX data.
 
@@ -76,7 +76,7 @@ These parameters apply both to μs-ALEX and ns-ALEX data.
 > - `(A > start) and (A < stop)` when `start < stop` (*internal range*) 
 > - `(A > start) or  (A < stop)` when `start > stop` (*external range*).
 
-### Basic layout for "photon-data"
+### 2.1.3 Basic layout for "photon-data"
 
 The *"photon-data"* is any "per-photon" piece of information. For example, timestamps or detector numbers are *photon-data*.
 
@@ -141,7 +141,7 @@ Optionally, if data comes from simulations it can contain the following specs:
 
 Additional specs can be saved in `nanotimes_specs/user/`.
 
-### Multi-spot layout for "photon-data"
+### 2.1.4 Multi-spot layout for "photon-data"
 
 Multi-spot measurements can be saved using the "basic layout" described in previous section. In this case the `timestamps` array contains all the timestamps from all the channels and the `detectors` allows to discriminate between the pixels in the detector array. In case of smFRET measurements the `detectors_specs` `donor` and `acceptor` contains an ordered list of detector numbers, whose length is the number of spots.
 
@@ -149,7 +149,7 @@ However reading multi-spot data from a basic layout is inefficient because to ex
 
 The "multi-spot layout" is identical to the basic layout for single-spot data. The only difference is that instead of having a single group `/photon_data` we have *N* groups `/photon_data_0` .. `/photon_data_N` one for each spot. Each group has a suffix indicating the spot number (starting from 0).
 
-### Sample section
+### 2.1.5 Sample section
 
 The HDF5-Ph-Data defines an optional "sample" section where information about the measured sample can be stored. This data is stored in the group `/sample_specs`.
 
@@ -168,11 +168,11 @@ The optional group **`/setup_specs`** contains fields describing the measurement
 
 - **`excitation_powers`** (array of float) array of excitation powers (in the same order as `excitation_wavelengths`). The powers are expressed in S.I. units (Watts).
 
-### User Data
+### 2.1.6 User Data
 
 Unlimited user-defined fields are allowed. To make sure that future versions of this format will not use any user-defined field names, all the custom data should be contained in a group named `user`. A `user` group can be placed anywhere in the HDF5 hierachy and should be place wherever it is more logical for the kind of data stored. Just as an example, user-data can be stored in `'/user'`, `'/photon_data/user'`, `'/photon_data/nanotimes_specs/user'`, `'/setup_specs/user'`.
 
-## Metadata
+## 2.2 Metadata
 
 The root node needs to include the following attributes:
 
