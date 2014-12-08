@@ -160,7 +160,7 @@ Within `/sample_specs` the following fields are defined:
 - **`buffer_name`** (string) free-form description of the sample buffer. For example `'TE50 + 1mM of TROLOX'`.
 - **`sample_name`** (string) free-form description of the sample. For example `'40-bp dsDNA, D-A distance: 7-bp'`.
 
-### Measurement setup section
+### 2.1.6 Measurement setup section
 
 The optional group **`/setup_specs`** contains fields describing the measurement setup:
 
@@ -168,7 +168,7 @@ The optional group **`/setup_specs`** contains fields describing the measurement
 
 - **`excitation_powers`** (array of float) array of excitation powers (in the same order as `excitation_wavelengths`). The powers are expressed in S.I. units (Watts).
 
-### 2.1.6 User Data
+### 2.1.7 User Data
 
 Unlimited user-defined fields are allowed. To make sure that future versions of this format will not use any user-defined field names, all the custom data should be contained in a group named `user`. A `user` group can be placed anywhere in the HDF5 hierachy and should be place wherever it is more logical for the kind of data stored. Just as an example, user-data can be stored in `'/user'`, `'/photon_data/user'`, `'/photon_data/nanotimes_specs/user'`, `'/setup_specs/user'`.
 
