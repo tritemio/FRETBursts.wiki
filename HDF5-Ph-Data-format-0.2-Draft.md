@@ -196,6 +196,8 @@ A more efficient way of storing multispot data, once it has been sorted out, is 
 The "multispot layout" is identical to the basic layout for single-spot data. The only difference is that, instead of having a single group `/photon_data`, there are now *N* photon data groups: `/photon_data_0` .. `/photon_data_N`, one for each spot. Each group has a suffix indicating the spot number (starting from 0).
 
 > *X: explain that there can now be a detector_specs subgroup for each photon_data group. Can there be both a root level detector_specs group and several spot-specific ones? If so, which one supersedes the other one?*
+>
+> *A: there is no root level detector_specs. Mumble.*
 
 ### 2.4 Optional sample group
 
