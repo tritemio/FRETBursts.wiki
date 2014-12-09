@@ -127,19 +127,19 @@ Finally, flexibility for customization is provided by custom "user" subgroups, w
 - **`detectors`**: (array of integers) contains the detector ID number corresponding to each photon. This array is optional if there is a single detector.
 Each physical detector (for example donor and acceptor channels) needs to have a unique label (a positive integer including zero). For example, measurements of smFRET with polarization anisotropy using a single donor-acceptor pair require 4 detectors, and therefore need 4 different labels (e.g. 0 - 3). The interpretation of what label corresponds to what detector is done using information provided in the detectors_specs subgroup (see below).
 
+> **NOTE:** the `detectors` array is optional **if and only if** there is only a single detector or only one detector per spot.
+
 > *X: Mention that what happens if there is detector group on the root folder and in each of the photon_data_n folders.*
+>
 > *A: There should not be a detector group in the root folder, it should be only in `photon_data` or in `photon_data_n`* 
 
 #### 2.2.3 Optional photon data arrays
-
-- **`detectors`**: (array of integers) contains the detector ID number for each timestamp in `timestamps`. 
-> **NOTE:** the `detectors` array is optional **if and only if** there is only a single detector or only one detector per spot.
 
 - **`nanotimes`** (array of integers) contains the TCSPC nanotimes. This array is only required if **`lifetime`** is True.
 
 - **`particles`**: particle label (or ID number) for each timestamp. This optional array is used when the data comes from a simulation providing particle ID information.
 
-#### 2.2.4 Photon data specifications (optional?)
+#### 2.2.4 Photon data specifications
 
 Arrays in the `photon_data` group can have additional associated information that **is not** "photon specific" and therefore does not justify the use of an array with one value per photon. This data is instead stored in a subgroup with a **`_specs`** suffix.
 
@@ -152,7 +152,7 @@ To provide information about whether a photon has been detected in the donor or 
 - **`polariz_paral`** (array of integers) list of detectors for the parallel polarization.
 - **`polariz_perp`** (array of integers) list of detectors for the perpendicular polarization.
 
-> ** QUESTION: is this the most flexible way of defining Channel+Polarization combination?
+> ** OPEN QUESTION: ** is this the most flexible way of defining Channel+Polarization combination?
 
 #### 2.2.4.2 User defined detector specifications subgroup (optional)
 
