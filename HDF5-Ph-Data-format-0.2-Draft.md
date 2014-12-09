@@ -82,12 +82,16 @@ For ns-ALEX data (`lifetime == True`), `alex_period` is expressed in TCSPC bin u
 #### Note for μs-ALEX
 
 > The fields `alex_period_donor` and `alex_period_acceptor` allow defining photons detected during donor or acceptor excitation.
-> As an example, let's define array `A` = "`timestamps` MODULO `alex_period`" as the array of timestamps modulo the ALEX alternation period. Photons emitted during the donor period (respectively acceptor period) are obtained by applying one of these two conditions: 
+> As an example, let's define the array 
+>
+>    `A` = `timestamps` MODULO `alex_period`
+>
+> as the array of timestamps modulo the ALEX alternation period. Photons emitted during the donor period (respectively acceptor period) are obtained by applying one of these two conditions: 
 >
 > - `(A > start) and (A < stop)` when `start < stop` (*internal range*) 
 > - `(A > start) or  (A < stop)` when `start > stop` (*external range*).
 >
-> SUGGESTION: this requires a schematic to explain what is meant by internal and external range.
+> *TODO: this requires a schematic to explain what is meant by internal and external range.*
 
 ### 2.2 Photon Data Group(s)
 
