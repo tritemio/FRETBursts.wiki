@@ -53,6 +53,8 @@ There are mandatory and optional parameters (scalars or arrays of scalars) in th
 - **`num_spots`**: (integer) Normally it is 1 for single-spot measurements. In multi-spot measurements contains the number of excitation or detection spots.
 - **`alex`**: (boolean) if True (i.e. = 1), the measurements uses alternated excitation.
 - **`lifetime`**: (boolean) if True (i.e. = 1),  the data contains nanotime information for each photon (provided by some kind of TAC/TDC i.e. TCSPC hardware) in addition to the standard macrotime information (typically provided by some kind of digital clock with a 10-100 ns period).
+- **`num_spectral_ch`**: (interger) number of different spectral bands in the detection channels (i.e. 2 for 2-colors smFRET).
+- **`num_polariz_ch`**: (interger) number of different polarization in the detection channels. The value is 1 if no polarization selection is performed and 2 if two orthogonal polarizations are recorded.
 
 > **OPEN QUESTION**: How to handle the case of 2 laser excitation and only 1 laser alternation?
 >
