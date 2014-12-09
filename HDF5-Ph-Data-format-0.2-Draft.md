@@ -110,7 +110,7 @@ The photon-data group is named `/photon_data` in single-spot data files.
 > In the multi-spot case there can be a single
 > photon-data group (*basic layout*) or *n* groups named `/photon_data_n`, 
 > where *n* is an integer designing spot number (*multi-spot layout*).
-> See section 2.3 for more details on the multi-spot format in section 2.3.
+> The multispot case is detailed in Section 2.3.
 
 To each photon is associated a fixed number of pieces of information, this number depending on the experiment. The supported types of information are described below. For example, timestamp ("timestamps") and detector ID number ("detectors") would be the minimum number of pieces of information for each photon. Each type of information is stored in an array with size equal to the number of photons in the group.
 
