@@ -156,24 +156,26 @@ Additional detector specifications can be saved in a dedicated subgroup: `detect
 
 #### 2.2.4.3 Nanotime specifications subgroup
 
-a. If a `nanotimes` array is present, the following specifications need to be provided:
+If a `nanotimes` array is present, the following specifications need to be provided:
 
-- **`tcspc_bin`**: (float) TAC/TDC bin size (in seconds). The same as `/nanotimes_unit`. (so why is a different specification needed)?
-- **`tcspc_nbins`**: (int) TAC/TDC number of bins.
+- **`tcspc_bin`**: (float) TAC/TDC bin size (in seconds).
+- **`tcspc_nbins`**: (integer) TAC/TDC number of bins.
 - **`tcspc_range`**: (float) Full-scale range of the TAC/TDC hardware in seconds.
 
-> **NOTE** In principle `tcspc_range` is equal to `tcspc_bin*tcspc_nbins`. The redundant parameters simplify reading the data.
+> **NOTE** The field `tcspc_range` is equal to `tcspc_bin*tcspc_nbins`.
 
-b. Optionally, if data comes from simulations, the nanotime specification subgroup can contain the following specifications:
+Optionally the following specifications can be provided:
+
+- **`irf_hist_donor`**: (array of integers) Instrument Response Function (IRF) histogram for the donor detection channel.
+- **`irf_hist_acceptor`**: (array of integers) Instrument Response Function (IRF) histogram for the acceptor detection channel.
+- **`calibration_hist`**: (array of integers) Histograms of uncorrelated counts used to correct the TCSPC non-linearities.
+
+If data comes from simulations, the nanotime specification subgroup can optionally contain these additional specifications:
 
 - **`tau_accept_only`**: (float) Intrinsic Acceptor lifetime (seconds).
 - **`tau_donor_only`**: (float) Intrinsic Donor lifetime (seconds).
 - **`tau_fret_donor`**: (float) Donor lifetime in presence of Acceptor (seconds).
-- **`tau_fret_trans`**: (float) FRET energy transfer lifetime (seconds). Inverse of the rate of `D*A` -> `DA*`.
-
-> *X: These must be calculated values? What is the difference between the penultimate and last ones?*
->
-> *A: They should be the "known" parameters used to run the simulation. `tau_fret_donor` is the lifetime of the transition from the excited donor to ground state (`D∗ A` -> `D A`). `tau_fret_trans` is the lifetime of the transition from excited donor to excited acceptor (`D∗ A` -> `D A∗`)*
+- **`inverse_fret_rate`**: (float) FRET energy transfer lifetime (seconds). Inverse of the rate of `D*A` -> `DA*`.
 
 c. Additional specs can be saved in `nanotimes_specs/user/`.
 
