@@ -185,7 +185,7 @@ This structure is convenient to use when **creating** a data file, as it uses on
 However, it is not a very efficient data structure for repeatedly reading multispot data, because, in order to extract photon-data for a single channel, all `timestamps` and `detectors` must be first be read and then sorted out.
 A more efficient way of storing multispot data, once it has been sorted out, is provided by a layout variant called "multispot layout".
 
-The "multispot layout" is identical to the basic layout for single-spot data. The only difference is that, instead of having a single group `/photon_data`, there are now *N+1* photon data groups `/photon_data_n` .. `/photon_data_N`, one for each spot. Each group has a suffix indicating the spot number (starting from 0).
+The "multispot layout" is identical to the basic layout for single-spot data. The only difference is that, instead of having a single group `/photon_data`, there are now *N+1* photon data groups `/photon_data_0` .. `/photon_data_N`, one for each spot. Each group has a suffix indicating the spot number (starting from 0).
 
 ### 2.4 Optional sample group
 
