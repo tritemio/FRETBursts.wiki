@@ -189,15 +189,13 @@ c. Additional specs can be saved in `nanotimes_specs/user/`.
 
 Multi-spot measurements can be saved using the basic layout described in previous sections. In this case, the `timestamps` array contains all timestamps from all channels and the `detectors` array allows identifying detectors. In the case of smFRET measurements the `detectors_specs` `donor` and `acceptor` contains an ordered list of detector numbers, whose length is the number of spots.
 
->** That's where the order matter, so that you can build pairs of donor/acceptors, I suppose?
-
 This structure is convenient to use when CREATING a data file, as it uses only two arrays (one for timestamps, one for detectors) and does not necessitate dispatching each photon in a specific spot photon_data subgroup.
 However, it is not a very efficient data structure for repeatedly reading multispot data, because, in order to extract photon-data for a single channel, all `timestamps` and `detectors` must be first be read and then sorted out.
 A more efficient way of storing multispot data, once it has been sorted out, is provided by a layout variant called "multispot layout".
 
 The "multispot layout" is identical to the basic layout for single-spot data. The only difference is that, instead of having a single group `/photon_data`, there are now *N* photon data groups: `/photon_data_0` .. `/photon_data_N`, one for each spot. Each group has a suffix indicating the spot number (starting from 0).
 
->** explain that there can now be a detector_specs subgroup for each photon_data group. Can there be both a root level detector_specs group and several spot-specific ones? If so, which one supersedes the other one?
+> *X: explain that there can now be a detector_specs subgroup for each photon_data group. Can there be both a root level detector_specs group and several spot-specific ones? If so, which one supersedes the other one?*
 
 ### 2.4 Optional sample group
 
@@ -224,7 +222,7 @@ The optional group **`/setup_specs`** contains fields describing the measurement
 
 ### 2.6 Optional User Data group
 
-An unlimited number of user-defined fields are allowed. To make sure that future versions of this format will not collide with any user-defined field names, custom data should be contained in a group named `user`. A `user` group can be placed anywhere in the HDF5 hierachy and should be place wherever it is most logical for the kind of data stored. As an example, user-data can be stored in `'/user'`, `'/photon_data/user'`, `'/photon_data/nanotimes_specs/user'`, `'/setup_specs/user'`, etc/
+An unlimited number of user-defined fields are allowed. To make sure that future versions of this format will not collide with any user-defined field names, custom data should be contained in a group named `user`. A `user` group can be placed anywhere in the HDF5 hierachy and should be place wherever it is most logical for the kind of data stored. As an example, user-data can be stored in `'/user'`, `'/photon_data/user'`, `'/photon_data/nanotimes_specs/user'`, `'/setup_specs/user'`, etc...
 
 ## 2.7 Metadata
 
