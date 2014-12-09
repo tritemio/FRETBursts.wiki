@@ -39,16 +39,19 @@ We retain flexibility by allowing the user to save any arbitrary data outside th
 
 # 2. HDF5-Ph-Data format definition
 
-## 2.1 Data fields
+> ** An overview of the data format is show in the following figure
+> SUGGESTION: Show a TOC view of a typical file, identifying root data, photon group data and subgroups. Mention Metadata.
 
-There are mandatory and non mandatory parameters in the root group, as discussed in the next two sections.
+## 2.1 Parameter data fields
+
+There are mandatory and optional parameters (scalars or arrays of scalars) in the root group, as discussed in the next two sections. The root group also contains one or more photon_data groups which contain their own data, as discussed in sections 2.2 & 2.3. Finally, there are optional groups providing information on the sample and setup, as well as user-specific information, discussed in the last sections.
 
 ### 2.1.1 Mandatory parameters:
 
 - **`timestamps_unit`**: (float) time in seconds of 1-unit increment in timestamps. Normally, timestamps are integers and the unit increment is determined by the acquisition electronics. However, timestamps can also be floats and express the time in seconds. In this case `timestamps_unit` will set to 1.
 - **`num_spots`**: (integer) Normally it is 1 for single-spot measurements. In multi-spot measurements contains the number of excitation or detection spots.
-- **`alex`**: (boolean) if True the measurements uses alternated excitation.
-- **`lifetime`**: (boolean) if True the data contains nanotimes from TCSPC hardware
+- **`alex`**: (boolean) if True (i.e. = 1), the measurements uses alternated excitation.
+- **`lifetime`**: (boolean) if True (i.e. = 1),  the data contains nanotime information for each photon (provided by some kind of TAC/TDC i.e. TCSPC hardware) in addition to the standard macrotime information (typically provided by some kind of digital clock with a 10-100 ns period).
 
 > **OPEN QUESTION**: How to handle the case of 2 laser excitation and only 1 laser alternation?
 >
@@ -65,16 +68,13 @@ For μs-ALEX data, it is expressed in timestamp units, such that `alex_period * 
 For ns-ALEX data (`lifetime == True`), `alex_period` is expressed in TCSPC bin units, such that the alternation period in seconds is `alex_period * tcspc_bin`. 
 
 > **OPEN QUESTION**: Why integer OR float and not just float?
-> 
-> **ANSWER**: The laser alternation is normally synchronized with the timestamping 
-> clock so this results in an integer number of timestamp units for alternation period. 
-> By supporting both float and integers we do not force a conversion to float, neither 
-> require an integer casting in case this number would be a float.
 
 **Optional** for ALEX data:
 
-- **`alex_period_donor`**: (array with an even-number of elements, integers): The start and stop values identifying the donor emission period.
-- **`alex_period_acceptor`**: (array with an even-number of elements, integers): The start and stop values identifying the acceptor emission period. 
+- **`alex_period_donor`**: (array with an even-number of elements, ints): The start and stop values identifying the donor emission period.
+- **`alex_period_acceptor`**: (array with an even-number of elements, ints): The start and stop values identifying the acceptor emission period. 
+
+> **QUESTION: What's the difference between integer and ints?
 
 > **NOTE:** For μs-ALEX, `alex_period_donor` and `alex_period_acceptor` are both 2-element arrays.
 > For ns-ALEX, they are arrays array with an even-number of elements, comprising as many start-stop pairs as the number of excitation periods in the TAC/TDC range.
@@ -90,103 +90,132 @@ For ns-ALEX data (`lifetime == True`), `alex_period` is expressed in TCSPC bin u
 >
 > SUGGESTION: this requires a schematic to explain what is meant by internal and external range.
 
-### 2.1.3 Basic layout for "photon-data"
+### 2.2 Photon Data Group(s)
 
-The *"photon-data"* is any "per-photon" piece of information. For example, timestamps or detector numbers are *photon-data*.
+A file can contain one or more photon data groups. For instance, a typical single-spot experiment will contain a single photon data group, while a multispot experiment will in general contain as many photon data groups as there are spots. The multispot case is detailed in Section 2.3.
+The typical content of a photon data group is briefly described in the next section. The following sections then describe each component in more details.
 
-All the *photon-data* is contained in a group named `/photon_data`. This group contains different arrays, one for each type of data. All the arrays in this group have the same length (or, in general, the same number of rows) equal to the number of photons in a measurement.
+#### 2.2.1 Basic layout of photon data groups
 
-The arrays in this folder can only have a pre-defined set of names (corresponding to specific quantities here defined). Any other photon-data that is not defined here can be saved as an array inside the `user` group (specifically '/photon_data/user/'). This requirement is needed to assure forward-compatibility of user-defined fields with future versions of this format.
+> ** An overview of the photon data group format is show in the following figure
+> SUGGESTION: Show a TOC view of a photon data group, identifying arrays and specs subgroups
 
-#### Required Photon-data arrays
+Each photon data group is named `/photon_data_n` where n is an integer designing the spot number (or simply `/photon_data` when there is a single spot).
 
-Timestamps and corresponding detectors:
+To each photon is associated a fixed number of pieces of information, this number depending on the experiment. The supported types of information are described below. For example, timestamp ("timestamps") and detector ID number ("detectors") would be the minimum number of pieces of information for each photon. Each type of information is stored in an array with size equal to the number of photons in the group.
 
-- **`timestamps`**: (array int or float) contains **all** the recorded timestamps
+In addition, parameters (specifications) common to all photons in the group (scalar or arrays of scalars) are stored within separate subgroups. Each subgroup's name end with the suffix "_specs" (for instance "detector_specs").
 
-#### Optional photon-data arrays
+Finally, flexibility for customization is provided by custom "user" subgroups, which can reside at all levels of the hierarchy (for instance '/photon_data/user/'). Those can be a location to save additional photon or specification information not anticipated by the format.
 
-- **`detectors`**: (array of integers) contains the detector number for each timestamp in `timestamps`. Each physical detector (for example donor and acceptor channels) needs to have a 
-unique label (a positive integer including zero). For example, measurements of smFRET and polarization anisotropy with a single donor-acceptor pair have 4 detectors, and need 4 different labels.
+#### 2.2.2 Mandatory photon data arrays:
 
+- **`timestamps`**: (array of integer or float) contains all timestamps.
+
+> ** QUESTION: Why float? Because of simulations? That does not fly well with strictly typed languages. I would suggest to stick with integer (specify the type).
+
+- **`detectors`**: (array of integer or float) contains the detector ID number corresponding to each photon. This array is optional if there is a single detector.
+Each physical detector (for example donor and acceptor channels) needs to have a unique label (a positive integer including zero). For example, measurements of smFRET with polarization anisotropy using a single donor-acceptor pair require 4 detectors, and therefore need 4 different labels (e.g. 0 - 3). The interpretation of what label corresponds to what detector is done using information provided in the detectors_specs subgroup (see below).
+
+> ** QUESTION: Why float?That does not fly well with strictly typed languages. I would suggest to stick with integer.
+
+> ** Mention that what happens if there is detector group on the root folder and in each of the photon_data_n folders.
+
+#### 2.2.3 Optional photon data arrays
+
+- **`detectors`**: (array of integers) contains the detector ID number for each timestamp in `timestamps`. 
 > **NOTE:** the `detectors` array is optional **if and only if** there is only a single detector or only one detector per spot.
 
-- **`nanotimes`** (array of int) contains the TCSPC nanotimes. This array is only required if `/lifetime` is True.
+- **`nanotimes`** (array of integers) contains the TCSPC nanotimes. This array is only required if **`lifetime`** is True.
 
-- **`particles`**: particle label (number) for each timestamp. This optional array is used when the data comes from a simulation that provides the particle information.
+- **`particles`**: particle label (or ID number) for each timestamp. This optional array is used when the data comes from a simulation providing particle ID information.
 
-#### Photon-data "specs"
+#### 2.2.4 Photon data specifications (optional?)
 
-Arrays in the `photon_data` group can have additional associated information that  **is not** "photon-data" (i.e. is not an array with one element per photon). This data is stored in a group with a **`_specs`** suffix.
+Arrays in the `photon_data` group can have additional associated information that **is not** "photon specific" and therefore does not justify the use of an array with one value per photon. This data is instead stored in a subgroup with a **`_specs`** suffix.
 
-#### Detectors "specs"
+##### 2.2.4.1 Detector specifications subgroup
 
-If there is data about which detectors is donor/acceptor and/or parallel/perpendicular polarization, then the following arrays must be used:
+To provide information about whether a photon has been detected in the donor or acceptor channel, and/or in  the parallel or perpendicular polarization channel, the following arrays are defined inside the `detectors_specs` group:
 
-This fields are defined inside `detectors_specs`:
-
-- **`donor`**: (array of ints) list of detectors for the donor channel. A standard smFRET measurement will have only one value. A smFRET with polarization (4 detectors) will have 2 values. For a multi-spot measurement it will contain the list of donor-channel detectors. The order matters.
-- **`acceptor`**: (array of ints) list of detectors for the acceptor channel. A standard smFRET measurement will have only one value. A smFRET with polarization (4 detectors) will have 2 values. For a multi-spot measurement it will contain the list of acceptor-channel detectors. The order matters.
+- **`donor`**: (array of integers) list of detectors for the donor channel. A standard smFRET measurement will have only one value. A smFRET with polarization (4 detectors) will have 2 values. For a multispot measurement, it will contain the list of donor channel detectors. The order matters (what does this mean?).
+- **`acceptor`**: (array of integers) list of detectors for the acceptor channel. A standard smFRET measurement will have only one value. A smFRET with polarization (4 detectors) will have 2 values. For a multi-spot measurement it will contain the list of acceptor-channel detectors. The order matters.
 - **`polariz_paral`** (array of ints) list of detectors for the parallel polarization.
 - **`polariz_perp`** (array of ints) list of detectors for the perpendicular polarization.
 
-Additional specs can be saved in `detectors_specs/user/`.
+> ** QUESTION: is this the most flexible way of defining Channel+Polarization combination?
 
-> **NOTE 1:** If only a single spectral channels is acquired the detector(s) can be put in either `detectors_donor` or `detectors_acceptor` but not in both. These arrays may be omitted when not relevant.
+#### 2.2.4.2 User defined detector specifications subgroup (optional)
 
-> **NOTE 2:** If no polarization selection is performed in the detection path the polarization fields should be omitted. If only one polarization is acquired the detector number should go either in `polariz_paral` or `polariz_perp`, but not in both.
+Additional detector specifications can be saved in a dedicated subgroup: `detectors_specs/user/`.
 
-#### Nanotime "specs"
+> **NOTE 1:** If a single spectral channel is acquired, the detector(s) can be put in either `detectors_donor` (`detectors_specs/donor`?)  or `detectors_acceptor` (`detectors_specs/acceptor`?) but not in both. These arrays may be omitted when not relevant. (please, explain)
 
-When the `nanotimes` array is present it is required to provide also the following specs:
+> **NOTE 2:** If no polarization selection is performed in the detection path, the polarization fields should (can?) be omitted. If only one polarization is acquired the detector ID number should go either in `polariz_paral` or `polariz_perp`, but not both.
 
-- **`tcspc_bin`**: (float) TCSPC bin-size in seconds. The same as `/nanotimes_unit`.
-- **`tcspc_nbins`**: (int) TCSPC number of bins.
-- **`tcspc_range`**: (float) Full-scale range of the TCSPC hardware in seconds.
+#### 2.2.4.3 Nanotime specifications subgroup
 
-> **NOTE** In principle `tcspc_range` is `tcspc_bin*tcspc_nbins`. It is more convenient to have this minimal redundancy that will ease reading the data.
+a. If a `nanotimes` array is present, the following specifications need to be provided:
 
-Optionally, if data comes from simulations it can contain the following specs:
+- **`tcspc_bin`**: (float) TAC/TDC bin size (in seconds). The same as `/nanotimes_unit`. (so why is a different specification needed)?
+- **`tcspc_nbins`**: (int) TAC/TDC number of bins.
+- **`tcspc_range`**: (float) Full-scale range of the TAC/TDC hardware in seconds.
+
+> **NOTE** In principle `tcspc_range` is equal to `tcspc_bin*tcspc_nbins`. The redundant parameters simplify reading the data.
+
+b. Optionally, if data comes from simulations, the nanotime specification subgroup can contain the following specifications:
 
 - **`tau_accept_only`**: (float) Intrinsic Acceptor lifetime (seconds).
 - **`tau_donor_only`**: (float) Intrinsic Donor lifetime (seconds).
 - **`tau_fret_donor`**: (float) Donor lifetime in presence of Acceptor (seconds).
 - **`tau_fret_trans`**: (float) FRET energy transfer lifetime (seconds). Inverse of the rate of D*A -> DA*.
 
-Additional specs can be saved in `nanotimes_specs/user/`.
+> **QUESTION: These must be calculated values? What is the difference between the penultimate and last ones?
 
-### 2.1.4 Multi-spot layout for "photon-data"
+c. Additional specs can be saved in `nanotimes_specs/user/`.
 
-Multi-spot measurements can be saved using the "basic layout" described in previous section. In this case the `timestamps` array contains all the timestamps from all the channels and the `detectors` allows to discriminate between the pixels in the detector array. In case of smFRET measurements the `detectors_specs` `donor` and `acceptor` contains an ordered list of detector numbers, whose length is the number of spots.
+### 2.3 Multispot layout for photon data
 
-However reading multi-spot data from a basic layout is inefficient because to extract the photon-data of each single channels all the `timestamps` and `detectors` must be read. For this reason for multi-spot data we define an additional layout called "multi-spot layout".
+Multi-spot measurements can be saved using the basic layout described in previous sections. In this case, the `timestamps` array contains all timestamps from all channels and the `detectors` array allows identifying detectors. In the case of smFRET measurements the `detectors_specs` `donor` and `acceptor` contains an ordered list of detector numbers, whose length is the number of spots.
 
-The "multi-spot layout" is identical to the basic layout for single-spot data. The only difference is that instead of having a single group `/photon_data` we have *N* groups `/photon_data_0` .. `/photon_data_N` one for each spot. Each group has a suffix indicating the spot number (starting from 0).
+>** That's where the order matter, so that you can build pairs of donor/acceptors, I suppose?
 
-### 2.1.5 Sample section
+This structure is convenient to use when CREATING a data file, as it uses only two arrays (one for timestamps, one for detectors) and does not necessitate dispatching each photon in a specific spot photon_data subgroup.
+However, it is not a very efficient data structure for repeatedly reading multispot data, because, in order to extract photon-data for a single channel, all `timestamps` and `detectors` must be first be read and then sorted out.
+A more efficient way of storing multispot data, once it has been sorted out, is provided by a layout variant called "multispot layout".
 
-The HDF5-Ph-Data defines an optional "sample" section where information about the measured sample can be stored. This data is stored in the group `/sample_specs`.
+The "multispot layout" is identical to the basic layout for single-spot data. The only difference is that, instead of having a single group `/photon_data`, there are now *N* photon data groups: `/photon_data_0` .. `/photon_data_N`, one for each spot. Each group has a suffix indicating the spot number (starting from 0).
+
+>** explain that there can now be a detector_specs subgroup for each photon_data group. Can there be both a root level detector_specs group and several spot-specific ones? If so, which one supersedes the other one?
+
+### 2.4 Optional sample group
+
+The HDF5-Ph-Data defines an optional "sample" group where information about the measured sample can be stored. This data is stored in the group `/sample_specs`.
 
 Within `/sample_specs` the following fields are defined:
 
-- **`num_dyes`**: (int) number of different dyes present in the samples. For a standard single-pair FRET measurement the value is 2. For donor-only or acceptor-only measurements the value should be 1. 
-- **`dye_names`** (list of string) list of dye names (for example: `['ATTO550', 'ATTO647N']`).
-- **`buffer_name`** (string) free-form description of the sample buffer. For example `'TE50 + 1mM of TROLOX'`.
+- **`num_dyes`**: (integer) number of different dyes present in the samples. For a standard single-pair FRET measurement the value is 2. For donor-only or acceptor-only measurements the value is 1. 
+- **`dye_names`** (array of string) list of dye names (for example: `['ATTO550', 'ATTO647N']`).
+- **`buffer_name`** (string) free-form description of the sample buffer. For example `'TE50 + 1mM TROLOX'`.
 - **`sample_name`** (string) free-form description of the sample. For example `'40-bp dsDNA, D-A distance: 7-bp'`.
 
-### 2.1.6 Measurement setup section
+### 2.5 Optional measurement setup group
 
 The optional group **`/setup_specs`** contains fields describing the measurement setup:
 
-- **`excitation_wavelengths`:** (array of floats) array of all the excitation wavelengths in S.I. units (meters).
+- **`excitation_wavelengths`:** (array of floats): array of excitation wavelengths in S.I. units (meters).
 
-- **`excitation_powers`** (array of float) array of excitation powers (in the same order as `excitation_wavelengths`). The powers are expressed in S.I. units (Watts).
+- **`excitation_powers`** (array of float): array of excitation powers (in the same order as `excitation_wavelengths`). The powers are expressed in S.I. units (Watts).
 
-### 2.1.7 User Data
+- **`polarizations`** (array of float): polarization angle (radians)
 
-Unlimited user-defined fields are allowed. To make sure that future versions of this format will not use any user-defined field names, all the custom data should be contained in a group named `user`. A `user` group can be placed anywhere in the HDF5 hierachy and should be place wherever it is more logical for the kind of data stored. Just as an example, user-data can be stored in `'/user'`, `'/photon_data/user'`, `'/photon_data/nanotimes_specs/user'`, `'/setup_specs/user'`.
+>** For polarization, we need to find a way to distinguish between linear and elliptically/circularly polarized excitation.
 
-## 2.2 Metadata
+### 2.6 Optional User Data group
+
+An unlimited number of user-defined fields are allowed. To make sure that future versions of this format will not collide with any user-defined field names, custom data should be contained in a group named `user`. A `user` group can be placed anywhere in the HDF5 hierachy and should be place wherever it is most logical for the kind of data stored. As an example, user-data can be stored in `'/user'`, `'/photon_data/user'`, `'/photon_data/nanotimes_specs/user'`, `'/setup_specs/user'`, etc/
+
+## 2.7 Metadata
 
 The root node needs to include the following attributes:
 
@@ -196,7 +225,7 @@ The root node needs to include the following attributes:
 
 Each group or array needs to have a description attribute named `TITLE` (following the same convention as *[pytables](http://pytables.github.io/usersguide/file_format.html)*).
 
-Here we list the description attribute for each defined field (using python dictionary syntax):
+The description attribute for each field are described below using python dictionary syntax:
 
     fields_meta = dict(
         # Global data
@@ -235,5 +264,5 @@ Here we list the description attribute for each defined field (using python dict
                           'the rate of D*A -> DA*.'),
     )
 
-Additional attributes are allowed for any node but they should not overwrite standard
+Additional attributes are allowed in any node but they should not overlap with standard
 [pytables attributes](http://pytables.github.io/usersguide/file_format.html).
