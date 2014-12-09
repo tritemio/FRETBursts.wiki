@@ -147,8 +147,8 @@ Arrays in the `photon_data` group can have additional associated information tha
 
 To provide information about whether a photon has been detected in the donor or acceptor channel, and/or in  the parallel or perpendicular polarization channel, the following arrays are defined inside the `detectors_specs` group:
 
-- **`donor`**: (array of integers) list of detectors for the donor channel. A standard smFRET measurement will have only one value. A smFRET with polarization (4 detectors) will have 2 values. For a multispot measurement, it will contain the list of donor channel detectors. The order matters (what does this mean?).
-- **`acceptor`**: (array of integers) list of detectors for the acceptor channel. A standard smFRET measurement will have only one value. A smFRET with polarization (4 detectors) will have 2 values. For a multi-spot measurement it will contain the list of acceptor-channel detectors. The order matters.
+- **`donor`**: (array of integers) list of detectors for the donor channel. A standard smFRET measurement will have only one value. A smFRET with polarization (4 detectors) will have 2 values. For a multispot measurement, it will contain the list of donor channel detectors (see section 2.3).
+- **`acceptor`**: (array of integers) list of detectors for the acceptor channel. A standard smFRET measurement will have only one value. A smFRET with polarization (4 detectors) will have 2 values. For a multi-spot measurement it will contain the list of acceptor-channel detectors (see section 2.3).
 - **`polariz_paral`** (array of integers) list of detectors for the parallel polarization.
 - **`polariz_perp`** (array of integers) list of detectors for the perpendicular polarization.
 
@@ -218,7 +218,7 @@ The optional group **`/setup_specs`** contains fields describing the measurement
 
 - **`polarizations`** (array of float): polarization angle (radians)
 
->** For polarization, we need to find a way to distinguish between linear and elliptically/circularly polarized excitation.
+> *X: For polarization, we need to find a way to distinguish between linear and elliptically/circularly polarized excitation.*
 
 ### 2.6 Optional User Data group
 
