@@ -152,7 +152,7 @@ To provide information about whether a photon has been detected in the donor or 
 - **`polariz_paral`** (array of integers) list of detectors for the parallel polarization.
 - **`polariz_perp`** (array of integers) list of detectors for the perpendicular polarization.
 
-> ** OPEN QUESTION: ** is this the most flexible way of defining Channel+Polarization combination?
+> **OPEN QUESTION:** is this the most flexible way of defining Channel+Polarization combination?
 
 #### 2.2.4.2 User defined detector specifications subgroup (optional)
 
