@@ -177,9 +177,11 @@ b. Optionally, if data comes from simulations, the nanotime specification subgro
 - **`tau_accept_only`**: (float) Intrinsic Acceptor lifetime (seconds).
 - **`tau_donor_only`**: (float) Intrinsic Donor lifetime (seconds).
 - **`tau_fret_donor`**: (float) Donor lifetime in presence of Acceptor (seconds).
-- **`tau_fret_trans`**: (float) FRET energy transfer lifetime (seconds). Inverse of the rate of D*A -> DA*.
+- **`tau_fret_trans`**: (float) FRET energy transfer lifetime (seconds). Inverse of the rate of `D*A` -> `DA*`.
 
-> **QUESTION: These must be calculated values? What is the difference between the penultimate and last ones?
+> *X: These must be calculated values? What is the difference between the penultimate and last ones?*
+>
+> *A: They should be the "known" parameters used to run the simulation. `tau_fret_donor` is the lifetime of the transition from the excited donor to ground state (`D*A` -> `DA`). `tau_fret_trans` is the lifetime of  the transition from excited donor to excited acceptor (`D*A` -> `DA*`)*
 
 c. Additional specs can be saved in `nanotimes_specs/user/`.
 
