@@ -152,15 +152,15 @@ To provide information about whether a photon has been detected in the donor or 
 - **`polariz_paral`** (array of integers) list of detectors for the parallel polarization.
 - **`polariz_perp`** (array of integers) list of detectors for the perpendicular polarization.
 
+> **X NOTE 1:** If a single spectral channel is acquired, the detector(s) can be put in either `detectors_specs/donor` or `detectors_specs/acceptor` but not in both. These arrays may be omitted when not relevant. 
+
+> **X NOTE 2:** If no polarization selection is performed in the detection path, the polarization fields can be omitted. If only one polarization is acquired the detector ID number should go either in `polariz_paral` or `polariz_perp`, but not both.
+
 > **OPEN QUESTION:** is this the most flexible way of defining Channel+Polarization combination?
 
 #### 2.2.4.2 User defined detector specifications subgroup (optional)
 
 Additional detector specifications can be saved in a dedicated subgroup: `detectors_specs/user/`.
-
-> **NOTE 1:** If a single spectral channel is acquired, the detector(s) can be put in either `detectors_donor` (`detectors_specs/donor`?)  or `detectors_acceptor` (`detectors_specs/acceptor`?) but not in both. These arrays may be omitted when not relevant. (please, explain)
-
-> **NOTE 2:** If no polarization selection is performed in the detection path, the polarization fields should (can?) be omitted. If only one polarization is acquired the detector ID number should go either in `polariz_paral` or `polariz_perp`, but not both.
 
 #### 2.2.4.3 Nanotime specifications subgroup
 
