@@ -95,7 +95,8 @@ For ns-ALEX data (`lifetime == True`), `alex_period` is expressed in TCSPC bin u
 
 ### 2.2 Photon Data Group(s)
 
-A file can contain one or more photon data groups. For instance, a typical single-spot experiment will contain a single photon data group, while a multispot experiment will in general contain as many photon data groups as there are spots. The multispot case is detailed in Section 2.3.
+A file can contain one or more photon data groups. For instance, a typical single-spot experiment will contain a single photon-data group, while a multispot experiment can either have a single photon-data group (*basic layout*) or as many photon-data groups as there are spots (*multi-spot layout*). The multispot case is detailed in Section 2.3.
+
 The typical content of a photon data group is briefly described in the next section. The following sections then describe each component in more details.
 
 #### 2.2.1 Basic layout of photon data groups
