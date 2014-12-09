@@ -39,12 +39,13 @@ We retain flexibility by allowing the user to save any arbitrary data outside th
 
 # 2. HDF5-Ph-Data format definition
 
-> ** An overview of the data format is show in the following figure
-> SUGGESTION: Show a TOC view of a typical file, identifying root data, photon group data and subgroups. Mention Metadata.
+An overview of the data format is show in the following figure
+
+> *TODO: Show a TOC view of a typical file, identifying root data, photon group data and subgroups. Mention Metadata.*
 
 ## 2.1 Parameter data fields
 
-There are mandatory and optional parameters (scalars or arrays of scalars) in the root group, as discussed in the next two sections. The root group also contains one or more photon_data groups which contain their own data, as discussed in sections 2.2 & 2.3. Finally, there are optional groups providing information on the sample and setup, as well as user-specific information, discussed in the last sections.
+There are mandatory and optional parameters (scalars or arrays of scalars) in the root group, as discussed in the next two sections. The root group also contains one or more `photon_data` groups which contain their own data, as discussed in sections 2.2 & 2.3. Finally, there are optional groups providing information on the sample and setup, as well as user-specific information, discussed in the last sections.
 
 ### 2.1.1 Mandatory parameters:
 
