@@ -101,8 +101,9 @@ The typical content of a photon data group is briefly described in the next sect
 
 #### 2.2.1 Basic layout of photon data groups
 
-> ** An overview of the photon data group format is show in the following figure
-> SUGGESTION: Show a TOC view of a photon data group, identifying arrays and specs subgroups
+An overview of the photon data group format is show in the following figure
+
+> *TODO: Show a TOC view of a photon data group, identifying arrays and specs subgroups*
 
 Each photon data group is named `/photon_data_n` where n is an integer designing the spot number (or simply `/photon_data` when there is a single spot).
 
