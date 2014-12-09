@@ -72,10 +72,8 @@ For ns-ALEX data (`lifetime == True`), `alex_period` is expressed in TCSPC bin u
 
 **Optional** for ALEX data:
 
-- **`alex_period_donor`**: (array with an even-number of elements, ints): The start and stop values identifying the donor emission period.
-- **`alex_period_acceptor`**: (array with an even-number of elements, ints): The start and stop values identifying the acceptor emission period. 
-
-> **QUESTION: What's the difference between integer and ints?
+- **`alex_period_donor`**: (array with an even-number of elements, integers): The start and stop values identifying the donor emission period.
+- **`alex_period_acceptor`**: (array with an even-number of elements, integers): The start and stop values identifying the acceptor emission period. 
 
 > **NOTE:** For μs-ALEX, `alex_period_donor` and `alex_period_acceptor` are both 2-element arrays.
 > For ns-ALEX, they are arrays array with an even-number of elements, comprising as many start-stop pairs as the number of excitation periods in the TAC/TDC range.
@@ -141,8 +139,8 @@ To provide information about whether a photon has been detected in the donor or 
 
 - **`donor`**: (array of integers) list of detectors for the donor channel. A standard smFRET measurement will have only one value. A smFRET with polarization (4 detectors) will have 2 values. For a multispot measurement, it will contain the list of donor channel detectors. The order matters (what does this mean?).
 - **`acceptor`**: (array of integers) list of detectors for the acceptor channel. A standard smFRET measurement will have only one value. A smFRET with polarization (4 detectors) will have 2 values. For a multi-spot measurement it will contain the list of acceptor-channel detectors. The order matters.
-- **`polariz_paral`** (array of ints) list of detectors for the parallel polarization.
-- **`polariz_perp`** (array of ints) list of detectors for the perpendicular polarization.
+- **`polariz_paral`** (array of integers) list of detectors for the parallel polarization.
+- **`polariz_perp`** (array of integers) list of detectors for the perpendicular polarization.
 
 > ** QUESTION: is this the most flexible way of defining Channel+Polarization combination?
 
