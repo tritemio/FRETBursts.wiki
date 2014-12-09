@@ -206,7 +206,7 @@ The optional group **`/setup_specs`** contains fields describing the measurement
 
 - **`excitation_powers`** (array of float): array of excitation powers (in the same order as `excitation_wavelengths`). The powers are expressed in S.I. units (Watts).
 
-- **`polarizations`** (array of float): polarization angle (radians)
+- **`polarizations`** (array of float): polarization angle (in degrees), one for each laser.
 
 > *X: For polarization, we need to find a way to distinguish between linear and elliptically/circularly polarized excitation.*
 
