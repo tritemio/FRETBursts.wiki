@@ -143,14 +143,12 @@ To provide information about whether a photon has been detected in the donor or 
 
 - **`donor`**: (array of integers) list of detectors for the donor channel. A standard smFRET measurement will have only one value. A smFRET with polarization (4 detectors) will have 2 values. For a multispot measurement, it will contain the list of donor channel detectors (see section 2.3).
 - **`acceptor`**: (array of integers) list of detectors for the acceptor channel. A standard smFRET measurement will have only one value. A smFRET with polarization (4 detectors) will have 2 values. For a multi-spot measurement it will contain the list of acceptor-channel detectors (see section 2.3).
-- **`polariz_paral`** (array of integers) list of detectors for the parallel polarization.
-- **`polariz_perp`** (array of integers) list of detectors for the perpendicular polarization.
+- **`polarization1`** (array of integers) list of detectors for the "first" polarization. If not specified in the experimental setup section, this polarization is assumed parallel to the excitation polarization.
+- **`polarization2`** (array of integers) list of detectors for the "second" polarization. If not specified in the experimental setup section, this polarization is assumed perpendicular to the excitation polarization.
 
-> **X NOTE 1:** If a single spectral channel is acquired, the detector(s) can be put in either `detectors_specs/donor` or `detectors_specs/acceptor` but not in both. These arrays may be omitted when not relevant. 
+> **NOTE 1:** If a single spectral channel is acquired (`num_spectral_ch == 1`), the `donor` and `acceptor` arrays can be omitted. If not omitted, the detector(s) ID should go either in `donor` or `acceptor`, but not in both.
 
-> **X NOTE 2:** If no polarization selection is performed in the detection path, the polarization fields can be omitted. If only one polarization is acquired the detector ID number should go either in `polariz_paral` or `polariz_perp`, but not both.
-
-> **OPEN QUESTION:** is this the most flexible way of defining Channel+Polarization combination?
+> **NOTE 2:** If a single polarization is acquired (`num_polariz_ch == 1`) the polarization fields can be omitted. If not omitted, the detector(s) ID number should go either in `polarization1` or `polarization2`, but not in both.
 
 #### 2.2.4.2 User defined detector specifications subgroup (optional)
 
