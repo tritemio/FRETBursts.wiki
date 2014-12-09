@@ -58,9 +58,9 @@ There are mandatory and optional parameters (scalars or arrays of scalars) in th
 >
 > **ANSWER:** By defining a range for the acceptor excitation period (`alex_period_acceptor`) that selects all the photons (i.e. `(0, alex_period)`). 
 
-### 2.1.2 Non mandatory parameters
+### 2.1.2 Optional parameters
 
-Currently, non mandatory parameters include information necessary to interpret data acquired with alternating laser excitation (ALEX), whether μs-ALEX or ns-ALEX (aka PIE, or pulsed-interleaved excitation). Some of those parameters are mandatory, some other are optional.
+Currently, optional parameters include information necessary to interpret data acquired with alternating laser excitation (ALEX), whether μs-ALEX or ns-ALEX (aka PIE, or pulsed-interleaved excitation). Some of those parameters are mandatory, some other are optional.
 
 **Mandatory** for ALEX data (`ALEX == True`):
 
@@ -120,18 +120,10 @@ Finally, flexibility for customization is provided by custom "user" subgroups, w
 
 #### 2.2.2 Mandatory photon data arrays:
 
-- **`timestamps`**: (array of integers or floats) contains all timestamps.
-
-> **QUESTION**: Why float? Because of simulations? That does not fly well with strictly typed languages. I would suggest to stick with integer (specify the type).
+- **`timestamps`**: (array of integers) contains all timestamps.
 
 - **`detectors`**: (array of integers) contains the detector ID number corresponding to each photon. This array is optional if there is a single detector.
 Each physical detector (for example donor and acceptor channels) needs to have a unique label (a positive integer including zero). For example, measurements of smFRET with polarization anisotropy using a single donor-acceptor pair require 4 detectors, and therefore need 4 different labels (e.g. 0 - 3). The interpretation of what label corresponds to what detector is done using information provided in the detectors_specs subgroup (see below).
-
-> **NOTE:** the `detectors` array is optional **if and only if** there is only a single detector or only one detector per spot.
-
-> *X: Mention that what happens if there is detector group on the root folder and in each of the photon_data_n folders.*
->
-> *A: There should not be a detector group in the root folder, it should be only in `photon_data` or in `photon_data_n`* 
 
 #### 2.2.3 Optional photon data arrays
 
