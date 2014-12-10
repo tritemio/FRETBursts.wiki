@@ -14,34 +14,38 @@ This document contains the specifications for the HDF5-Ph-Data format. This form
 
 ## 1.2 What problems are we trying to solve?
 
-- Assuring long term persistence of the data
-- A space and speed efficient format for daily use
-- Easing dataset sharing and interoperability between analysis programs
+- Ensuring long term persistence of the data
+- A space- and speed-efficient file format for repeated use (by opposition to archiving)
+- Facilitating data sharing and interoperability between analysis programs
 
 ## 1.3 Features of HDF5
 
-- Open, standard and wide-spread used format with opensource implementations (HDF5)
-- Efficient: the HDF5 format is a binary format that allows compression and is fast to read and write
+- Open, standard and wide-spread used format with open source implementations.
+- Efficient: the HDF5 format is a binary format that allows compression and is fast to read and write.
 - Flexible: data arrays can be stored in "groups" (hierarchical format). Metadata can be attached 
 to each data entry (attributes). No limit in data size. Support for a variety of numeric and non-numeric data types.
 
 ## 1.4 HDF5-Ph-Data: Design principles
 
-The main design principles we follow are
+The main design principles we follow are:
 
 - Simplicity
 - Flexibility
 - Compatibility
 
-We aim at defining a format that is "small", easy to implement, efficient and expandable while maintaining compatibility. 
+We aim to define a format, which has a small footprint, is easy to implement, efficient and expandable while maintaining compatibility.
 
-To achieve "simplicity" we only require the general file layout and the presence of a few basic attributes and parameters. The remaining (small set of) fields here defined will be present only when they will be needed by a particular measurement.
+>X: Compatibility with what? Backward? Forward?
 
-We retain flexibility by allowing the user to save any arbitrary data outside the specs of this document. To assure that a future version of this format will not clash with some user-defined fields, we require that all the user-defined field be contained in groups named `user`.
+To achieve simplicity, the only required file characteristics are a general file layout and the presence of a few basic attributes and parameters. The additional (small set of) fields defined below are present only when they are needed by a particular measurement.
+
+We provide flexibility by allowing the user to save any arbitrary data outside the core specifications of this document.
+
+Compatibility: to assure that future versions of this format will not be in conflict with some user-defined fields, we require that all user-defined field be contained in groups named `user`, as defined later in this document.
 
 # 2. HDF5-Ph-Data format definition
 
-An overview of the data format is show in the following figure
+An overview of the data format is show in the following figure:
 
 > *TODO: Show a TOC view of a typical file, identifying root data, photon group data and subgroups. Mention Metadata.*
 
