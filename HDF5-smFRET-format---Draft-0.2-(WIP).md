@@ -1,2 +1,2 @@
-*This page has been moved to [HDF5 Ph Data format 0.2 Draft](HDF5 Ph Data format 0.2 Draft).*
+*This page has been moved to http://photon-hdf5.readthedocs.org.*
 
