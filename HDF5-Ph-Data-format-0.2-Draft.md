@@ -1,4 +1,4 @@
-**WARNING**: *The new version of this document can be found at http://photon-hdf5.readthedocs.org*
+**WARNING**: *The format HDF5-Ph-Data has been renamed Photon-HDF5 and the new version of this document can be found at http://photon-hdf5.readthedocs.org*
 
 This documents describes the version "0.2-Draft" of the [HDF5-Ph-Data file format](http://fretbursts.readthedocs.org/en/latest/HDF5_format.html).
 
