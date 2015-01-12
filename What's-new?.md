@@ -1,18 +1,26 @@
 What's new on current master
 ----------------------------
 
+### Core
+
 * Methods turned properties: `Data.time_max`, `Data.time_min`, `Data.name`
+* Set corrections factors by assigning `Data.leakage`, `Data.gamma`, `Data.dir_ex` (properties)
+* Deprecate `Data.burst_search_t` in favor of `Data.burst_search`
+* Preliminary work toward python 3 support
+
+### Plotting
 * Plots: `hist_*` plot function now use a common API and share code
 * API simplification: Use `plot_alternation_hist()` and `loader.alex_apply_period()` both for usALEX and nsALEX data
-* Add new field `num_detectors` and new groups `/setup` and `/provenance` to the Photon-HDF5 read/save functions
 * Moved [`alex_jointplot`](http://fretbursts.readthedocs.org/en/latest/plots.html#fretbursts.burst_plot.alex_jointplot) from example notebook to [`burst_plot` module](http://fretbursts.readthedocs.org/en/latest/plots.html)
 * Integrated seaborn plot styles: now you can enable inline plots with seaborn style with `init_notebook()`
 * Added [plot functions](http://fretbursts.readthedocs.org/en/latest/plots.html) to the official docs
-* Set corrections factors by assigning `Data.leakage`, `Data.gamma`, `Data.dir_ex` (properties)
-* Deprecate `Data.burst_search_t` in favor of `Data.burst_search`
-* Installation docs improvements
+
+### HDF5
+* Add new field `num_detectors` and new groups `/setup` and `/provenance` to the Photon-HDF5 read/save functions
 * Fixes in the Photon-HDF5 loader
-* Preliminary work toward python 3 support
+
+### Documentation
+* Installation docs improvements
 
 0.4 release candidate 4
 -----------------------
