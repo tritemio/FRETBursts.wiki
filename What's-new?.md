@@ -9,8 +9,8 @@ What's new on current master
 * Preliminary work toward python 3 support
 
 ### Plotting
-* Plots: `hist_*` plot function now use a common API and share code
-* API simplification: Use `plot_alternation_hist()` and `loader.alex_apply_period()` both for usALEX and nsALEX data
+* Plots: `hist_*` plot function now use a common API and share code and are [better documented](http://fretbursts.readthedocs.org/en/latest/plots.html#d-histograms).
+* Use `plot_alternation_hist()` and `loader.alex_apply_period()` both for usALEX and nsALEX data
 * Moved [`alex_jointplot`](http://fretbursts.readthedocs.org/en/latest/plots.html#fretbursts.burst_plot.alex_jointplot) from example notebook to [`burst_plot` module](http://fretbursts.readthedocs.org/en/latest/plots.html)
 * Integrated seaborn plot styles: now you can enable inline plots with seaborn style with `init_notebook()`
 * Added [plot functions](http://fretbursts.readthedocs.org/en/latest/plots.html) to the official docs
