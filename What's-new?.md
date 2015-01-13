@@ -20,7 +20,7 @@ What's new on current master
 * Fixes in the Photon-HDF5 loader
 
 ### Documentation
-* Installation docs improvements
+* Updated installation docs
 
 0.4 release candidate 4
 -----------------------
